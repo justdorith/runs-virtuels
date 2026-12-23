@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sczcFdog+w/cvGH6a1nc3/+uTQ6qBjxM6dlZeg344tQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://www.adidas.fr; base-uri 'none'; form-action 'none'">
+<!-- Si le script de cette page change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lCHjcsF6IOuI/c/vM4026zATMsT+l2iTx6BstQRDuOo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://www.adidas.fr; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runs virtuels adidas Runners (non officiel)</title>
@@ -177,7 +178,7 @@ const copie=(t,ok)=>{const non=()=>{$('ft').textContent='Copie ce texte';$('fs')
 const ligne=(ic,b,s,href)=>href?`<a class="mi" href="${esc(href)}" target="_blank" rel="noopener">${ic}<span><b>${b}</b><small>${s}</small></span></a>`:`<button class="mi" type="button" data-c="${b}">${ic}<span><b>${b}</b><small>${s}</small></span></button>`;
 let aCopier={};
 function feuille(t,s,h,c){aCopier=c;$('ft').textContent=t;$('fs').textContent=s;$('choix').innerHTML=h;$('feuille').showModal()}
-function partage(t,s,m,l){feuille(t,s,ligne(I.wa,'WhatsApp','Ouvre le message, prêt à programmer','https://wa.me/?text='+encodeURIComponent(m))+ligne(I.copie,'Copier le message','À coller où tu veux')+(l?ligne(I.lien,"Copier le lien","Le lien de l'event seul"):''),{'Copier le message':[m,'Message copié ✓'],'Copier le lien':[l,'Lien copié ✓']})}
+function partage(t,s,m,l,n="Le lien de l'event seul"){feuille(t,s,ligne(I.wa,'WhatsApp','Ouvre le message, prêt à programmer','https://wa.me/?text='+encodeURIComponent(m))+ligne(I.copie,'Copier le message','À coller où tu veux')+(l?ligne(I.lien,"Copier le lien",n):''),{'Copier le message':[m,'Message copié ✓'],'Copier le lien':[l,'Lien copié ✓']})}
 function rappel(r){
   const z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''),fin=new Date(+r.v+30*MIN),t='Valider : '+r.titre,d=message(r);
   feuille('Me rappeler la validation',`${r.titre} · ${court(r.v)} à ${hm(r.v)}`,ligne(I.cal,'Google Agenda','30 minutes, jusqu\'au début du run',`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t)}&dates=${z(r.v)}/${z(fin)}&details=${encodeURIComponent(d)}`)+ligne(I.cal,'Outlook','30 minutes, jusqu\'au début du run',`https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${encodeURIComponent(t)}&startdt=${r.v.toISOString()}&enddt=${fin.toISOString()}&body=${encodeURIComponent(d)}`),{});
@@ -186,12 +187,12 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-c]'),b=e.target.closest('[data-m]');
   if(c)return copie(...aCopier[c.dataset.c]);
   if(b){const r=runs.find(x=>x.id===b.dataset.id);return b.dataset.m==='cal'?rappel(r):partage(r.titre,`Validation ${court(r.v)} à ${hm(r.v)}`,message(r),lien(r))}
-  if(e.target.closest('#tous')){const l=runs.filter(r=>r.d>new Date());return partage('Partager tous les runs',`${l.length} run${l.length>1?'s':''} à venir dans un seul message`,recap(l))}
+  if(e.target.closest('#tous')){const now=new Date(),v=runs.filter(r=>r.d>now),l=v.length?v:runs.filter(r=>r.e>now);return partage('Partager tous les runs',`${l.length} run${l.length>1?'s':''} ${v.length?'à venir ':''}dans un seul message`,recap(l),PAGE,'Cette page, toujours à jour')}
   if(e.target.closest('#fermer')||e.target===$('feuille')||e.target.closest('a.mi'))$('feuille').close();
 });
 
 // lecture en direct chez adidas, dans le navigateur du visiteur ; runs.json sert de secours
-const API='https://www.adidas.fr/adidasrunners/ar-api/gw/default/gw-api/v2',CLE='runs-virtuels-1';
+const API='https://www.adidas.fr/adidasrunners/ar-api/gw/default/gw-api/v2',CLE='runs-virtuels-1',PAGE='https://justdorith.github.io/runs-virtuels/';
 const charge=j=>{maj=new Date(j.maj);runs=j.runs.map(r=>{const d=new Date(r.debut);return{...r,d,e:new Date(r.fin),v:new Date(d-30*MIN)}}).filter(r=>r.e>r.d).sort((a,b)=>a.d-b.d||a.e-b.e);dessine()};
 const lire=u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15e3);return fetch(API+u,{signal:c.signal}).then(r=>{if(!r.ok)throw r.status;return r.json()}).finally(()=>clearTimeout(t))};
 const lieu=e=>String(e.meta?.adidas_runners_locations||'').trim();
