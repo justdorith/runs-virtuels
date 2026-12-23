@@ -1,0 +1,68 @@
+{
+"maj": "2026-12-23T10:52:39Z",
+"runs": [
+{
+"id": "682f1bff-b847-4617-9a6d-66061e3e3deb",
+"groupe": "Barcelona",
+"groupeId": "4eecaa6e-e90c-4b9a-8541-1e55b4df5d88",
+"titre": "RUNVENT - DAY 23",
+"debut": "2026-12-23T05:00:00.000Z",
+"fin": "2026-12-23T22:00:00.000Z",
+"km": 15
+},
+{
+"id": "bb2a641b-27d7-4486-bb70-647e8e6ad02e",
+"groupe": "Global",
+"groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
+"titre": "City Flow Tempo",
+"debut": "2026-12-23T23:00:00.000Z",
+"fin": "2026-12-24T22:59:00.000Z",
+"km": 5
+},
+{
+"id": "bc3863eb-b59b-4e16-ab9d-584f20afb5fe",
+"groupe": "Barcelona",
+"groupeId": "4eecaa6e-e90c-4b9a-8541-1e55b4df5d88",
+"titre": "RUNVENT - DAY 24",
+"debut": "2026-12-24T05:00:00.000Z",
+"fin": "2026-12-24T22:00:00.000Z",
+"km": 24
+},
+{
+"id": "60846cdb-ea35-48bf-8cbf-439d46c27dcb",
+"groupe": "Global",
+"groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
+"titre": "Crew Energy Session",
+"debut": "2026-12-25T23:00:00.000Z",
+"fin": "2026-12-26T22:59:00.000Z",
+"km": 5
+},
+{
+"id": "5dc76394-6275-473f-9371-3c5ee3fc71db",
+"groupe": "Global",
+"groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
+"titre": "Sunday Long Run",
+"debut": "2026-12-26T23:00:00.000Z",
+"fin": "2026-12-27T22:59:00.000Z",
+"km": 5
+},
+{
+"id": "59570f63-10fc-498b-ab04-1f14c07349d2",
+"groupe": "Global",
+"groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
+"titre": "Rhythm Repeats",
+"debut": "2026-12-28T23:00:00.000Z",
+"fin": "2026-12-29T22:59:00.000Z",
+"km": 5
+},
+{
+"id": "08c9a1c9-3c5f-4934-87df-16f8ca635280",
+"groupe": "Global",
+"groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
+"titre": "City Flow Tempo",
+"debut": "2026-12-30T23:00:00.000Z",
+"fin": "2026-12-31T22:59:00.000Z",
+"km": 5
+}
+]
+}
