@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Si le style ou le script change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KNtah4ZLiyBpu73sRB4wcR3p5NZF01t7mpoupDJ/kKs='; style-src 'sha256-uC/AnRUL4dvGUi8vq15yxbHIakfG5N7YNws1LYg65pw='; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+GOG8XXG1/G96oIqiwagEesgKRKjd3n9afSIhhyR6z8='; style-src 'sha256-nrIb+f/37eZzfLices2hGr+ic3ohIKGHs8xpBMXpk9M='; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runs virtuels Adidas Runners (non officiel)</title>
@@ -92,6 +92,10 @@ dialog h2{padding:8px 10px 0;font-size:17px;font-weight:700;letter-spacing:-.02e
 #avis{position:fixed;left:50%;bottom:28px;z-index:9;max-width:calc(100vw - 32px);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;text-align:center;color:var(--bg);background:var(--ink);box-shadow:var(--sh2);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .2s,transform .2s}#avis.vu{opacity:1;transform:translate(-50%,0)}
 .nof{margin:0 0 12px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.3}
 .vieux{margin:-14px 0 26px;padding:11px 16px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:16px;color:var(--ink-2);background:color-mix(in srgb,var(--accent) 7%,var(--surface));font-size:14px}.vieux a{color:var(--accent-ink);font-weight:600}
+.scan{padding:4px 18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh1)}.scan ul{margin:0;padding:0;list-style:none}
+.scan li{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.scan li>div{flex:1;display:grid;gap:3px}.scan h3{font-size:16.5px;font-weight:650;letter-spacing:-.012em;line-height:1.35;overflow-wrap:anywhere}.scan h3 a{color:inherit;text-decoration:none}.scan h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.scan small,#etat{color:var(--muted);font-size:13px}.scan small span{white-space:nowrap}.scan .date{color:var(--accent-ink);font-weight:600}#etat{padding:11px 0}#etat i{display:inline-block;width:7px;height:7px;margin:0 8px 1px 0;border-radius:50%;background:var(--mint)}
+#nbneufs{margin-left:4px;vertical-align:3px}.chip.neuf{background:var(--accent)!important;color:var(--on-accent)!important}.spec.neuf{background:var(--accent);color:var(--on-accent)}
 .mentions{margin:14px auto 0;max-width:640px;text-align:left}.mentions summary{min-height:44px;display:grid;place-items:center;text-align:center;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;list-style:none}.mentions summary::-webkit-details-marker{display:none}.mentions summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
 .mentions div{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}.mentions b{color:var(--ink-2);font-weight:650}
 </style>
@@ -120,6 +124,8 @@ dialog h2{padding:8px 10px 0;font-size:17px;font-weight:700;letter-spacing:-.02e
 
 <p class="vieux" id="vieux" hidden></p>
 
+<section class="bloc" id="nouv" hidden><h2>Nouveaux runs <span class="chip neuf" id="nbneufs" hidden></span></h2><div class="scan"><ul id="neufs"></ul><p id="etat"></p></div></section>
+
 <section class="bloc" id="suite" hidden><h2>Prochains runs</h2><div id="liste"></div></section>
 
 <section class="bloc"><h2>Comment valider</h2>
@@ -132,7 +138,7 @@ dialog h2{padding:8px 10px 0;font-size:17px;font-weight:700;letter-spacing:-.02e
 </main>
 
 <footer>
-  <p>Vérifié chaque jour vers midi · par <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">@_justdorith</a></p>
+  <p>58 groupes relus chaque jour vers midi · par <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">@_justdorith</a></p>
   <p>Runs repérés sur <a href="https://www.adidas.fr/adidasrunners/explore" target="_blank" rel="noopener">Adidas Runners</a>, à l'heure de Paris.</p>
   <details class="mentions"><summary>Mentions légales et données</summary><div>
     <p><b>Éditeur.</b> Page personnelle, gratuite et sans publicité, tenue à titre non professionnel par @_justdorith. Pour signaler une erreur ou demander un retrait : <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">message sur Instagram</a>.</p>
@@ -166,16 +172,17 @@ const reste=ms=>{const t=Math.max(1,Math.ceil(ms/MIN)),j=Math.floor(t/1440),h=Ma
 const S=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I={part:S('<path d="M12 3.5v11.5M7.8 7.4 12 3.2l4.2 4.2"/><path d="M5 11.5v7a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5v-7"/>'),cal:S('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 12.8v5M9.5 15.3h5"/>'),wa:S('<path d="M4 19.8l1.4-4.2A8 8 0 1 1 8.6 18.6L4 19.8z"/><path d="M9 10h6M9 13.2h3.6"/>'),copie:S('<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/>'),lien:S('<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>'),run:S('<circle cx="13.5" cy="4.6" r="1.7"/><path d="M4.5 17.6l4.6.9.8-1.6M14.6 21v-4l-3.8-2.9 1-5.6M7.5 12.2V9.3l4.4-1 2.9 2.9 2.9 1"/>')};
 const ronds=r=>`<button class="ib" type="button" data-m="cal" data-id="${esc(r.id)}" aria-label="Me rappeler la validation de ${esc(r.titre)}" title="Me rappeler la validation">${I.cal}</button><button class="ib" type="button" data-m="part" data-id="${esc(r.id)}" aria-label="Partager ${esc(r.titre)}" title="Partager">${I.part}</button>`;
-let runs=[],maj=null,sig='',lu=0;
+let runs=[],maj=null,sig='',lu=0,scan={g:0,l:0};
 const PAGE='https://justdorith.github.io/runs-virtuels/',ID=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const net=(t,n)=>[...String(t??'').replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2066-\u2069\ufeff]/g,' ').replace(/\s+/g,' ').trim()].slice(0,n).join('');
-const filtre=l=>(Array.isArray(l)?l:[]).slice(0,200).map(r=>{const d=new Date(r?.debut),k=Number(r?.km);return{id:String(r?.id),groupeId:String(r?.groupeId),titre:net(r?.titre,100),groupe:net(r?.groupe,40),km:k>0&&k<1000?k:0,d,e:new Date(r?.fin),v:new Date(d-30*MIN)}}).filter(r=>ID.test(r.id)&&ID.test(r.groupeId)&&r.titre&&r.e>r.d).sort((a,b)=>a.d-b.d||a.e-b.e);
+const filtre=l=>(Array.isArray(l)?l:[]).slice(0,200).map(r=>{const d=new Date(r?.debut),k=Number(r?.km);return{id:String(r?.id),groupeId:String(r?.groupeId),titre:net(r?.titre,100),groupe:net(r?.groupe,40),km:k>0&&k<1000?k:0,d,e:new Date(r?.fin),v:new Date(d-30*MIN),vu:Date.parse(r?.vu)||0}}).filter(r=>ID.test(r.id)&&ID.test(r.groupeId)&&r.titre&&r.e>r.d).sort((a,b)=>a.d-b.d||a.e-b.e);
 if(self!==top)document.documentElement.hidden=true;
 
 function dessine(){
   const now=new Date(),actifs=runs.filter(r=>r.e>now),p=actifs.find(r=>now-r.d<60*MIN),autres=actifs.filter(r=>r!==p);
   if(maj){const n=ecart(maj,now);$('maj').textContent='Vérifié '+(n===0?'à '+hm(maj):n===-1?'hier':'le '+f(maj,{day:'numeric',month:'short'}));const x=now-maj>36*60*MIN;if(x===$('vieux').hidden){$('vieux').hidden=!x;$('vieux').innerHTML=x?`Dernière vérification le ${f(maj,{day:'numeric',month:'long'})} : il peut manquer des runs récents. <a href="https://www.adidas.fr/adidasrunners/explore" target="_blank" rel="noopener">Voir sur adidas.fr ↗</a>`:''}}
-  const la=p&&now>=p.v,s=[p&&p.id,la,p&&ecart(p.v,now),+f(now,{hour:'2-digit',hourCycle:'h23'}).slice(0,2)>17,...autres.map(r=>r.id+(r.d<=now)+ecart(r.v,now))].join();
+  const recent=r=>r.vu&&now-r.vu<72*60*MIN,neufs=actifs.filter(recent).sort((a,b)=>b.vu-a.vu||a.d-b.d),jr=t=>{const n=ecart(t,now);return n===0?"aujourd'hui":n===-1?'hier':'le '+f(t,{day:'numeric',month:'long'})};
+  const la=p&&now>=p.v,s=[+maj,maj&&ecart(maj,now),...neufs.map(r=>r.id+ecart(new Date(r.vu),now)),p&&p.id,la,p&&ecart(p.v,now),+f(now,{hour:'2-digit',hourCycle:'h23'}).slice(0,2)>17,...autres.map(r=>r.id+(r.d<=now)+ecart(r.v,now))].join();
   if(s!==sig){sig=s;$('tous').hidden=!actifs.length;
     if(!p){$('jour').textContent='À suivre';$('date').textContent=autres.length?"Aucune nouvelle validation annoncée pour l'instant.":"Aucun run virtuel annoncé pour l'instant.";$('resume').innerHTML='<span class="chip">Prochaine vérification vers midi</span>';$('frise').innerHTML=''}
     else{
@@ -184,10 +191,13 @@ function dessine(){
       $('date').textContent=la?`Validation ouverte depuis ${hm(p.v)}`:n<2?`${cap(j)} ${dm}`:dm;
       $('resume').innerHTML=`<span class="chip vif" id="compte">Valide tout de suite</span>${autres.length?`<span class="chip vert">${I.run}${autres.length} autre${autres.length>1?'s':''}</span>`:''}`;
       const veille=jour(p.v)!==jour(p.d),long=f(p.d,{weekday:'long',day:'numeric',month:'long'});
-      $('frise').innerHTML=`<li class="${la?'la':''}"><div class="h">${hm(p.v)}</div><div class="rail"><i></i></div><div class="carte"><h3>${esc(p.titre)}</h3><p>${la?'Validation ouverte':'Ouverture de la validation'}</p><div class="specs">${p.km?`<span class="spec">${km(p)}</span>`:''}<span class="spec gris">Groupe ${esc(p.groupe)}</span></div><div class="act"><a class="go" href="${esc(lien(p))}" target="_blank" rel="noopener" aria-label="Ouvrir ${esc(p.titre)} dans l'app">Ouvrir ↗</a>${ronds(p)}</div></div></li><li><div class="h">${hm(p.d)}</div><div class="rail"><i></i></div><p class="pas">Début du run${veille?`, ${long}`:''}</p></li><li><div class="h">${hm(p.e)}</div><div class="rail"><i></i></div><p class="pas">Fin du run</p></li>`;
+      $('frise').innerHTML=`<li class="${la?'la':''}"><div class="h">${hm(p.v)}</div><div class="rail"><i></i></div><div class="carte"><h3>${esc(p.titre)}</h3><p>${la?'Validation ouverte':'Ouverture de la validation'}</p><div class="specs">${p.km?`<span class="spec">${km(p)}</span>`:''}<span class="spec gris">Groupe ${esc(p.groupe)}</span>${recent(p)?'<span class="spec neuf">Nouveau</span>':''}</div><div class="act"><a class="go" href="${esc(lien(p))}" target="_blank" rel="noopener" aria-label="Ouvrir ${esc(p.titre)} dans l'app">Ouvrir ↗</a>${ronds(p)}</div></div></li><li><div class="h">${hm(p.d)}</div><div class="rail"><i></i></div><p class="pas">Début du run${veille?`, ${long}`:''}</p></li><li><div class="h">${hm(p.e)}</div><div class="rail"><i></i></div><p class="pas">Fin du run</p></li>`;
     }
+    $('nouv').hidden=!maj;$('nbneufs').hidden=!neufs.length;$('nbneufs').textContent=neufs.length;
+    $('neufs').innerHTML=neufs.slice(0,5).map(r=>`<li><div><h3><a href="${esc(lien(r))}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a></h3><small>${[esc(r.groupe),cap(court(r.d)),km(r)].filter(Boolean).map(x=>`<span>${x}</span>`).join(' · ')}</small><small class="date">Ajouté ${jr(new Date(r.vu))}</small></div>${ronds(r).replace(/^.*?<\/button>/,'')}</li>`).join('')+(neufs.length>5?`<li><small>+ ${neufs.length-5} autre${neufs.length>6?'s':''} dans la liste ci-dessous</small></li>`:'');
+    if(maj)$('etat').innerHTML=`<i></i>${neufs.length?'':'Rien de nouveau, '}${scan.l?`${scan.l}${scan.g>scan.l?' sur '+scan.g:''} groupes relus`:'dernier scan'} ${ecart(maj,now)?jr(maj)+' ':''}à\u00a0${hm(maj)}`;
     $('suite').hidden=!autres.length;
-    $('liste').innerHTML=autres.map(r=>{const c=r.d<=now,n=ecart(r.v,now),puce=c?'En cours':n<=0?"Aujourd'hui":n===1?'Demain':n+' jours';return `<article class="run${c||n<2?' chaud':''}"><div><p class="quand"><span class="chip">${puce}</span>${c?`Jusqu'à ${hm(r.e)}`:`Validation ${court(r.v)} à\u00a0${hm(r.v)}`}</p><h3><a href="${esc(lien(r))}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a></h3><small>${[esc(r.groupe),cap(court(r.d)),`${hm(r.d)}–${hm(r.e)}`,km(r)].filter(Boolean).map(x=>`<span>${x}</span>`).join(' · ')}</small></div>${c?ronds(r).replace(/^.*?<\/button>/,''):ronds(r)}</article>`}).join('');
+    $('liste').innerHTML=autres.map(r=>{const c=r.d<=now,n=ecart(r.v,now),puce=c?'En cours':n<=0?"Aujourd'hui":n===1?'Demain':n+' jours';return `<article class="run${c||n<2?' chaud':''}"><div><p class="quand"><span class="chip">${puce}</span>${recent(r)?'<span class="chip neuf">Nouveau</span>':''}${c?`Jusqu'à ${hm(r.e)}`:`Validation ${court(r.v)} à\u00a0${hm(r.v)}`}</p><h3><a href="${esc(lien(r))}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a></h3><small>${[esc(r.groupe),cap(court(r.d)),`${hm(r.d)}–${hm(r.e)}`,km(r)].filter(Boolean).map(x=>`<span>${x}</span>`).join(' · ')}</small></div>${c?ronds(r).replace(/^.*?<\/button>/,''):ronds(r)}</article>`}).join('');
   }
   if(p&&!la)$('compte').textContent='Validation dans '+reste(p.v-now);
 }
@@ -211,7 +221,7 @@ document.addEventListener('click',e=>{
 });
 
 // la liste vient de runs.json, à côté de cette page : aucun autre site n'est contacté
-const charge=()=>{lu=Date.now();return fetch('runs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const m=new Date(j.maj);if(isNaN(m))throw 'date';maj=m;runs=filtre(j.runs);dessine()}).catch(()=>{if(!maj){$('maj').textContent='Liste indisponible';$('date').textContent="La liste ne s'est pas chargée. Recharge la page dans un instant."}})};
+const charge=()=>{lu=Date.now();return fetch('runs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const m=new Date(j.maj);if(isNaN(m))throw 'date';maj=m;const n=x=>Number.isInteger(x)&&x>0&&x<1000?x:0;scan={g:n(j.scan?.groupes),l:n(j.scan?.lus)};runs=filtre(j.runs);dessine()}).catch(()=>{if(!maj){$('maj').textContent='Liste indisponible';$('date').textContent="La liste ne s'est pas chargée. Recharge la page dans un instant."}})};
 charge();setInterval(()=>{if(maj)dessine()},15e3);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(maj)dessine();if(Date.now()-lu>10*MIN)charge()});
 }
