@@ -2,23 +2,29 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<!-- Si le script de cette page change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lCHjcsF6IOuI/c/vM4026zATMsT+l2iTx6BstQRDuOo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://www.adidas.fr; base-uri 'none'; form-action 'none'">
+<!-- Si le style ou le script change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4KiCTI+S0JJ5TWFslnYajP9RvV9j+WSZLgtUi9qmm7A='; style-src 'sha256-uC/AnRUL4dvGUi8vq15yxbHIakfG5N7YNws1LYg65pw='; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runs virtuels adidas Runners (non officiel)</title>
-<meta name="description" content="Agenda non officiel : prochaines validations, liens et messages à partager.">
+<meta name="description" content="Agenda non officiel : quand valider, quel lien ouvrir, quoi partager.">
 <meta name="robots" content="noindex">
-<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Runs virtuels adidas Runners">
-<meta property="og:description" content="Agenda non officiel, par @_justdorith : prochaines validations, liens et rappels.">
-<meta property="og:url" content="https://justdorith.github.io/runs-virtuels/"><meta property="og:image" content="https://justdorith.github.io/runs-virtuels/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Runs virtuels">
+<meta property="og:title" content="Runs virtuels adidas Runners (non officiel)">
+<meta property="og:description" content="Agenda non officiel : quand valider, quel lien ouvrir, quoi partager.">
+<meta property="og:url" content="https://justdorith.github.io/runs-virtuels/">
+<meta property="og:image" content="https://justdorith.github.io/runs-virtuels/apercu.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runs virtuels adidas Runners, agenda non officiel par @_justdorith">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme:dark)">
-<meta name="author" content="Rith (@_justdorith)">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
-<style>
-/* même famille visuelle que l'Agenda Running / Sports Paris */
+<link rel="icon" type="image/png" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
+<meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme:dark)">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 :root{color-scheme:light dark;
 --bg:light-dark(#F4F4F1,#0B0D11);--surface:light-dark(#FFFFFF,#14171D);--surface-2:light-dark(#FAFAF8,#191D25);--ink:light-dark(#15171C,#EDEFF3);--ink-2:light-dark(#3B404B,#C5CBD6);--muted:light-dark(#5D6472,#98A1B0);--line:light-dark(#E5E4DF,#242933);--line-strong:light-dark(#CDCCC5,#343B49);--veil:light-dark(#EDEDEB,#23272E);
 --accent:light-dark(#D93A13,#FF6B47);--accent-ink:light-dark(#BF310D,#FF8466);--accent-2:light-dark(#F2711C,#FFA24A);--on-accent:light-dark(#FFFFFF,#1B0B06);--grad-a:light-dark(#D93A13,#FF7A57);--grad-b:light-dark(#BF2F0B,#F2592F);--mint:light-dark(#13695F,#5CC9B8);--mint-soft:light-dark(#DDF0EC,#12302C);
@@ -36,12 +42,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:600px){.wrap{padding:14px 14px 44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-<style>
 .top{display:flex;align-items:center;gap:12px;margin:0 0 18px}
 .logo{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:var(--on-accent);background:linear-gradient(140deg,var(--grad-a),var(--grad-b));box-shadow:0 10px 20px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
 .logo{font-size:20px;font-weight:800;letter-spacing:-.05em;line-height:1}
@@ -50,18 +50,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .meta{display:flex;flex-wrap:wrap;gap:0 6px;height:22px;overflow:hidden;color:var(--muted);font-size:13px;line-height:22px}.meta a{color:var(--accent-ink);font-weight:600;text-decoration:none}
 .meta i{display:inline-block;width:7px;height:7px;margin:0 7px 1px 0;border-radius:50%;background:var(--mint)}
 .ib.fort{color:var(--bg);background:var(--ink);border-color:var(--ink);box-shadow:0 8px 18px -10px rgb(0 0 0/.5)}
-</style>
-<header class="top">
-  <span class="logo" aria-hidden="true">AR</span>
-  <div class="titre">
-    <h1><span>Adidas Runners</span> <span class="deg">/ Runs virtuels</span></h1>
-    <p class="meta"><span><i></i><span id="maj">Chargement…</span></span><span>· <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">@_justdorith</a></span></p>
-  </div>
-  <button class="ib fort" type="button" id="tous" aria-label="Partager tous les runs" title="Partager tous les runs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.5M7.8 7.4 12 3.2l4.2 4.2"/><path d="M5 11.5v7a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5v-7"/></svg></button>
-</header>
-
-<main>
-<style>
 .plan{position:relative;overflow:hidden;isolation:isolate;display:grid;gap:14px;margin:0 0 30px;padding:22px 22px 18px;border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh1);background:radial-gradient(80% 120% at 100% 0%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 60%),radial-gradient(60% 90% at 0% 105%,color-mix(in srgb,var(--accent-2) 8%,transparent),transparent 60%),var(--surface)}
 .arcs{position:absolute;z-index:-1;top:-56px;right:-72px;width:330px;height:330px;pointer-events:none}.arcs circle{stroke:var(--line-strong);stroke-width:1.6;opacity:.7}
 .arcs .p{stroke:var(--accent);stroke-width:5;stroke-dasharray:26 14;opacity:.85;animation:piste 14s linear infinite}@keyframes piste{to{stroke-dashoffset:-400}}
@@ -82,16 +70,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .specs{display:flex;flex-wrap:wrap;gap:6px}.spec{font-size:13px;font-weight:600;line-height:1.35;color:var(--mint);background:var(--mint-soft);border-radius:8px;padding:3px 9px}.spec.gris{color:var(--ink-2);background:var(--veil)}
 .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
 @media(max-width:600px){.plan{padding:18px 14px 12px;border-radius:24px}.arcs{width:250px;height:250px;top:-40px;right:-64px}.frise li{grid-template-columns:50px 16px minmax(0,1fr);column-gap:7px}.h{font-size:17px}.rail::before{left:7px}.rail i{left:1.5px}.carte{padding:13px 13px}.go{padding:0 14px}.act{gap:6px}}
-</style>
-<section class="plan" aria-labelledby="jour">
-  <svg class="arcs" viewBox="0 0 400 400" aria-hidden="true"><circle cx="400" cy="0" r="104"/><circle cx="400" cy="0" r="150"/><circle class="p" cx="400" cy="0" r="196"/><circle cx="400" cy="0" r="242"/><circle cx="400" cy="0" r="288"/></svg>
-  <h2 class="deg" id="jour">Bientôt</h2>
-  <p id="date">Chargement des runs…</p>
-  <div id="resume"></div>
-  <ol class="frise" id="frise"></ol>
-</section>
-
-<style>
 .bloc{display:grid;gap:12px;margin-bottom:30px}.bloc>h2{font-size:21px;font-weight:750;letter-spacing:-.03em;line-height:1.2}
 #liste{display:grid;gap:10px}
 .run,.mode{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh1)}
@@ -104,7 +82,44 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .mode h3{font-size:16px;font-weight:650;letter-spacing:-.012em}.mode p{color:var(--ink-2)}.mode a,footer a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
 footer{margin-top:38px;text-align:center;color:var(--muted);font-size:13px}
 @media(min-width:760px){.mode{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+dialog{width:min(100vw - 24px,340px);max-width:none;padding:10px;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:22px;box-shadow:var(--sh2)}dialog::backdrop{background:rgb(10 12 16/.45)}
+dialog h2{padding:8px 10px 0;font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere}dialog>p{padding:2px 10px 10px;color:var(--muted);font-size:13.5px}
+#choix{display:grid;gap:8px}.mi{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:9px 12px;color:inherit;text-align:left;text-decoration:none;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;cursor:pointer}.mi:hover{border-color:var(--line-strong)}
+.mi svg{flex:none;width:22px;height:22px;color:var(--accent-ink)}.mi b{display:block;font-weight:650;line-height:1.3}.mi small{color:var(--muted);font-size:13px}
+#fermer{width:100%;min-height:46px;margin-top:8px;color:var(--ink);background:var(--veil);border:0;border-radius:999px;font-weight:650;cursor:pointer}
+#texte{width:100%;height:180px;padding:12px;font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:14px}
+@media(max-width:600px){dialog{width:100%;margin:auto 0 0;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));border-width:1px 0 0;border-radius:26px 26px 0 0}}
+#avis{position:fixed;left:50%;bottom:28px;z-index:9;max-width:calc(100vw - 32px);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;text-align:center;color:var(--bg);background:var(--ink);box-shadow:var(--sh2);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .2s,transform .2s}#avis.vu{opacity:1;transform:translate(-50%,0)}
+.nof{margin:0 0 12px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.3}
+.vieux{margin:-14px 0 26px;padding:11px 16px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:16px;color:var(--ink-2);background:color-mix(in srgb,var(--accent) 7%,var(--surface));font-size:14px}.vieux a{color:var(--accent-ink);font-weight:600}
+.mentions{margin:14px auto 0;max-width:640px;text-align:left}.mentions summary{min-height:44px;display:grid;place-items:center;text-align:center;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;list-style:none}.mentions summary::-webkit-details-marker{display:none}.mentions summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+.mentions div{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}.mentions b{color:var(--ink-2);font-weight:650}
 </style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="nof">Agenda non officiel, sans lien avec adidas</p>
+<header class="top">
+  <span class="logo" aria-hidden="true">AR</span>
+  <div class="titre">
+    <h1><span>Adidas Runners</span> <span class="deg">/ Runs virtuels</span></h1>
+    <p class="meta"><span><i></i><span id="maj">Chargement…</span></span><span>· <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">@_justdorith</a></span></p>
+  </div>
+  <button class="ib fort" type="button" id="tous" aria-label="Partager tous les runs" title="Partager tous les runs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.5M7.8 7.4 12 3.2l4.2 4.2"/><path d="M5 11.5v7a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5v-7"/></svg></button>
+</header>
+
+<main>
+<section class="plan" aria-labelledby="jour">
+  <svg class="arcs" viewBox="0 0 400 400" aria-hidden="true"><circle cx="400" cy="0" r="104"/><circle cx="400" cy="0" r="150"/><circle class="p" cx="400" cy="0" r="196"/><circle cx="400" cy="0" r="242"/><circle cx="400" cy="0" r="288"/></svg>
+  <h2 class="deg" id="jour">Bientôt</h2>
+  <p id="date">Chargement des runs…</p>
+  <div id="resume"></div>
+  <ol class="frise" id="frise"></ol>
+</section>
+
+<p class="vieux" id="vieux" hidden></p>
+
 <section class="bloc" id="suite" hidden><h2>Prochains runs</h2><div id="liste"></div></section>
 
 <section class="bloc"><h2>Comment valider</h2>
@@ -116,19 +131,19 @@ footer{margin-top:38px;text-align:center;color:var(--muted);font-size:13px}
 </section>
 </main>
 
-<footer><p>Lu en direct chez adidas Runners · par <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">@_justdorith</a></p><p>Page non officielle, sans lien avec adidas. Source : <a href="https://www.adidas.fr/adidasrunners/explore" target="_blank" rel="noopener">adidas.fr</a>. Horaires à l'heure de Paris.</p></footer>
+<footer>
+  <p>Vérifié chaque jour vers midi · par <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">@_justdorith</a></p>
+  <p>Runs repérés sur <a href="https://www.adidas.fr/adidasrunners/explore" target="_blank" rel="noopener">adidas Runners</a>, à l'heure de Paris.</p>
+  <details class="mentions"><summary>Mentions légales et données</summary><div>
+    <p><b>Éditeur.</b> Page personnelle, gratuite et sans publicité, tenue à titre non professionnel par @_justdorith. Pour signaler une erreur ou demander un retrait : <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">message sur Instagram</a>.</p>
+    <p><b>Hébergeur.</b> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+    <p><b>adidas.</b> Cette page n'est ni tenue, ni validée, ni soutenue par adidas. « adidas » et « adidas Runners » sont des marques du groupe adidas, citées ici pour désigner ses events. En cas d'écart, l'app adidas Running fait foi.</p>
+    <p><b>Données.</b> Pas de compte, de cookie, de traceur, de statistiques ni de publicité. La page ne contacte que GitHub, qui <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener">garde l'adresse IP des visiteurs</a> pour des raisons de sécurité. adidas, WhatsApp, Instagram ou ton agenda ne s'ouvrent que si tu touches leur lien.</p>
+  </div></details>
+</footer>
+<noscript><p class="nof">Active JavaScript pour afficher la liste, ou ouvre l'app adidas Running.</p></noscript>
 </div>
 
-<style>
-dialog{width:min(100vw - 24px,340px);max-width:none;padding:10px;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:22px;box-shadow:var(--sh2)}dialog::backdrop{background:rgb(10 12 16/.45)}
-dialog h2{padding:8px 10px 0;font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere}dialog>p{padding:2px 10px 10px;color:var(--muted);font-size:13.5px}
-#choix{display:grid;gap:8px}.mi{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:9px 12px;color:inherit;text-align:left;text-decoration:none;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;cursor:pointer}.mi:hover{border-color:var(--line-strong)}
-.mi svg{flex:none;width:22px;height:22px;color:var(--accent-ink)}.mi b{display:block;font-weight:650;line-height:1.3}.mi small{color:var(--muted);font-size:13px}
-#fermer{width:100%;min-height:46px;margin-top:8px;color:var(--ink);background:var(--veil);border:0;border-radius:999px;font-weight:650;cursor:pointer}
-#texte{width:100%;height:180px;padding:12px;font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:14px}
-@media(max-width:600px){dialog{width:100%;margin:auto 0 0;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));border-width:1px 0 0;border-radius:26px 26px 0 0}}
-#avis{position:fixed;left:50%;bottom:28px;z-index:9;max-width:calc(100vw - 32px);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;text-align:center;color:var(--bg);background:var(--ink);box-shadow:var(--sh2);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .2s,transform .2s}#avis.vu{opacity:1;transform:translate(-50%,0)}
-</style>
 <dialog id="feuille" aria-labelledby="ft"><h2 id="ft"></h2><p id="fs"></p><div id="choix"></div><button id="fermer" type="button">Fermer</button></dialog>
 <div id="avis" role="status" aria-live="polite"></div>
 
@@ -151,14 +166,18 @@ const reste=ms=>{const t=Math.max(1,Math.ceil(ms/MIN)),j=Math.floor(t/1440),h=Ma
 const S=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I={part:S('<path d="M12 3.5v11.5M7.8 7.4 12 3.2l4.2 4.2"/><path d="M5 11.5v7a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5v-7"/>'),cal:S('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 12.8v5M9.5 15.3h5"/>'),wa:S('<path d="M4 19.8l1.4-4.2A8 8 0 1 1 8.6 18.6L4 19.8z"/><path d="M9 10h6M9 13.2h3.6"/>'),copie:S('<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/>'),lien:S('<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>'),run:S('<circle cx="13.5" cy="4.6" r="1.7"/><path d="M4.5 17.6l4.6.9.8-1.6M14.6 21v-4l-3.8-2.9 1-5.6M7.5 12.2V9.3l4.4-1 2.9 2.9 2.9 1"/>')};
 const ronds=r=>`<button class="ib" type="button" data-m="cal" data-id="${esc(r.id)}" aria-label="Me rappeler la validation de ${esc(r.titre)}" title="Me rappeler la validation">${I.cal}</button><button class="ib" type="button" data-m="part" data-id="${esc(r.id)}" aria-label="Partager ${esc(r.titre)}" title="Partager">${I.part}</button>`;
-let runs=[],maj=null,sig='';
+let runs=[],maj=null,sig='',lu=0;
+const PAGE='https://justdorith.github.io/runs-virtuels/',ID=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const net=(t,n)=>[...String(t??'').replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2066-\u2069\ufeff]/g,' ').replace(/\s+/g,' ').trim()].slice(0,n).join('');
+const filtre=l=>(Array.isArray(l)?l:[]).slice(0,200).map(r=>{const d=new Date(r?.debut),k=Number(r?.km);return{id:String(r?.id),groupeId:String(r?.groupeId),titre:net(r?.titre,100),groupe:net(r?.groupe,40),km:k>0&&k<1000?k:0,d,e:new Date(r?.fin),v:new Date(d-30*MIN)}}).filter(r=>ID.test(r.id)&&ID.test(r.groupeId)&&r.titre&&r.e>r.d).sort((a,b)=>a.d-b.d||a.e-b.e);
+if(self!==top)document.documentElement.hidden=true;
 
 function dessine(){
   const now=new Date(),actifs=runs.filter(r=>r.e>now),p=actifs.find(r=>now-r.d<60*MIN),autres=actifs.filter(r=>r!==p);
-  if(maj){const n=ecart(maj,now);$('maj').textContent=`À jour ${n===0?'':n===-1?'hier ':'le '+f(maj,{day:'numeric',month:'short'})+' '}à ${hm(maj)}`}
+  if(maj){const n=ecart(maj,now);$('maj').textContent='Vérifié '+(n===0?'à '+hm(maj):n===-1?'hier':'le '+f(maj,{day:'numeric',month:'short'}));const x=now-maj>36*60*MIN;if(x===$('vieux').hidden){$('vieux').hidden=!x;$('vieux').innerHTML=x?`Dernière vérification le ${f(maj,{day:'numeric',month:'long'})} : il peut manquer des runs récents. <a href="https://www.adidas.fr/adidasrunners/explore" target="_blank" rel="noopener">Voir sur adidas.fr ↗</a>`:''}}
   const la=p&&now>=p.v,s=[p&&p.id,la,p&&ecart(p.v,now),+f(now,{hour:'2-digit',hourCycle:'h23'}).slice(0,2)>17,...autres.map(r=>r.id+(r.d<=now)+ecart(r.v,now))].join();
   if(s!==sig){sig=s;$('tous').hidden=!actifs.length;
-    if(!p){$('jour').textContent='À suivre';$('date').textContent=autres.length?"Aucune nouvelle validation annoncée pour l'instant.":"Aucun run virtuel annoncé pour l'instant.";$('resume').innerHTML='<span class="chip">La page se remet à jour toute seule</span>';$('frise').innerHTML=''}
+    if(!p){$('jour').textContent='À suivre';$('date').textContent=autres.length?"Aucune nouvelle validation annoncée pour l'instant.":"Aucun run virtuel annoncé pour l'instant.";$('resume').innerHTML='<span class="chip">Prochaine vérification vers midi</span>';$('frise').innerHTML=''}
     else{
       const n=ecart(p.v,now),j=f(p.v,{weekday:'long'}),dm=f(p.v,{day:'numeric',month:'long'});
       $('jour').textContent=la?'Maintenant':n===0?(+hm(p.v).slice(0,2)>=18?'Ce soir':"Aujourd'hui"):n===1?'Demain':cap(j);
@@ -187,42 +206,14 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-c]'),b=e.target.closest('[data-m]');
   if(c)return copie(...aCopier[c.dataset.c]);
   if(b){const r=runs.find(x=>x.id===b.dataset.id);return b.dataset.m==='cal'?rappel(r):partage(r.titre,`Validation ${court(r.v)} à ${hm(r.v)}`,message(r),lien(r))}
-  if(e.target.closest('#tous')){const now=new Date(),v=runs.filter(r=>r.d>now),l=v.length?v:runs.filter(r=>r.e>now);return partage('Partager tous les runs',`${l.length} run${l.length>1?'s':''} ${v.length?'à venir ':''}dans un seul message`,recap(l),PAGE,'Cette page, toujours à jour')}
+  if(e.target.closest('#tous')){const now=new Date(),v=runs.filter(r=>r.d>now),l=v.length?v:runs.filter(r=>r.e>now);return partage('Partager tous les runs',`${l.length} run${l.length>1?'s':''} ${v.length?'à venir ':''}dans un seul message`,recap(l),PAGE,'Cette page, à partager')}
   if(e.target.closest('#fermer')||e.target===$('feuille')||e.target.closest('a.mi'))$('feuille').close();
 });
 
-// lecture en direct chez adidas, dans le navigateur du visiteur ; runs.json sert de secours
-const API='https://www.adidas.fr/adidasrunners/ar-api/gw/default/gw-api/v2',CLE='runs-virtuels-1',PAGE='https://justdorith.github.io/runs-virtuels/';
-const charge=j=>{maj=new Date(j.maj);runs=j.runs.map(r=>{const d=new Date(r.debut);return{...r,d,e:new Date(r.fin),v:new Date(d-30*MIN)}}).filter(r=>r.e>r.d).sort((a,b)=>a.d-b.d||a.e-b.e);dessine()};
-const lire=u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15e3);return fetch(API+u,{signal:c.signal}).then(r=>{if(!r.ok)throw r.status;return r.json()}).finally(()=>clearTimeout(t))};
-const lieu=e=>String(e.meta?.adidas_runners_locations||'').trim();
-const run=(c,e)=>({id:String(e._links?.share?.href).match(/groups=([0-9a-f-]{36})/)?.[1],groupe:String(c.name).replace('*','').trim(),groupeId:c.id,titre:String(e.title).replace(/\s+/g,' ').trim(),debut:e.eventStartDate,fin:e.eventEndDate,km:(+e.meta?.distanceInM||0)/1000});
-async function direct(base){
-  const c=[];for(let p=1;p<9;p++){const j=await lire('/connect/communities?city=&type=AdidasRunners&page='+p),l=j._embedded?.communities||[];c.push(...l);if(!l.length||c.length>=j.total)break}
-  const connus=new Set(base.map(r=>r.groupeId)),rang=x=>x.isGlobal||connus.has(x.id)?0:1,par=new Map();c.sort((a,b)=>rang(a)-rang(b));
-  for(const r of base)par.set(r.groupeId,[...par.get(r.groupeId)||[],r]);
-  let i=0,lus=0,lieux=0;
-  await Promise.all(Array.from({length:8},async()=>{while(i<c.length){const x=c[i++];try{const l=(await lire('/events/communities/'+x.id))._embedded?.events||[];lieux+=l.filter(lieu).length;par.set(x.id,l.filter(e=>!lieu(e)||/virtu|online|anywhere/i.test(lieu(e))).map(e=>run(x,e)).filter(r=>r.id));lus++}catch{}}}));
-  if(!c.length||lus<c.length*.9||!lieux)throw 'lecture incomplète'; // ou format changé chez adidas : on garde la liste de secours
-  return{maj:new Date().toISOString(),runs:[...par.values()].flat()};
-}
-let enCours=false,brut={maj:0,runs:[]};
-async function actualise(){
-  if(enCours||Date.now()-new Date(brut.maj)<15*MIN)return;enCours=true;
-  if(!runs.length)$('maj').textContent='Lecture chez adidas…';
-  try{brut=await direct(brut.runs);charge(brut);try{localStorage.setItem(CLE,JSON.stringify(brut))}catch{}}
-  catch{if(!brut.maj){$('maj').textContent='Liste indisponible';$('date').textContent='adidas ne répond pas. Réessaie dans un instant.'}}
-  enCours=false;
-}
-(async()=>{
-  const lots=[await fetch('runs.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)];
-  try{lots.push(JSON.parse(localStorage.getItem(CLE)))}catch{}
-  brut=lots.filter(j=>j&&Array.isArray(j.runs)).sort((a,b)=>new Date(b.maj)-new Date(a.maj))[0]||brut;
-  if(brut.maj)charge(brut);
-  setInterval(()=>{if(maj)dessine()},15e3);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(maj)dessine();actualise()}});
-  actualise();
-})();
+// la liste vient de runs.json, à côté de cette page : aucun autre site n'est contacté
+const charge=()=>{lu=Date.now();return fetch('runs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const m=new Date(j.maj);if(isNaN(m))throw 'date';maj=m;runs=filtre(j.runs);dessine()}).catch(()=>{if(!maj){$('maj').textContent='Liste indisponible';$('date').textContent="La liste ne s'est pas chargée. Recharge la page dans un instant."}})};
+charge();setInterval(()=>{if(maj)dessine()},15e3);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(maj)dessine();if(Date.now()-lu>10*MIN)charge()});
 }
 </script>
 </body>
