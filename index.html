@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <!-- Si le style ou le script change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4KiCTI+S0JJ5TWFslnYajP9RvV9j+WSZLgtUi9qmm7A='; style-src 'sha256-uC/AnRUL4dvGUi8vq15yxbHIakfG5N7YNws1LYg65pw='; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KNtah4ZLiyBpu73sRB4wcR3p5NZF01t7mpoupDJ/kKs='; style-src 'sha256-uC/AnRUL4dvGUi8vq15yxbHIakfG5N7YNws1LYg65pw='; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Runs virtuels adidas Runners (non officiel)</title>
+<title>Runs virtuels Adidas Runners (non officiel)</title>
 <meta name="description" content="Agenda non officiel : quand valider, quel lien ouvrir, quoi partager.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Runs virtuels">
-<meta property="og:title" content="Runs virtuels adidas Runners (non officiel)">
+<meta property="og:title" content="Runs virtuels Adidas Runners (non officiel)">
 <meta property="og:description" content="Agenda non officiel : quand valider, quel lien ouvrir, quoi partager.">
 <meta property="og:url" content="https://justdorith.github.io/runs-virtuels/">
-<meta property="og:image" content="https://justdorith.github.io/runs-virtuels/apercu.png?v=2">
+<meta property="og:image" content="https://justdorith.github.io/runs-virtuels/apercu.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Runs virtuels adidas Runners, agenda non officiel par @_justdorith">
+<meta property="og:image:alt" content="Runs virtuels Adidas Runners, agenda non officiel par @_justdorith">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme:dark)">
@@ -133,11 +133,11 @@ dialog h2{padding:8px 10px 0;font-size:17px;font-weight:700;letter-spacing:-.02e
 
 <footer>
   <p>Vérifié chaque jour vers midi · par <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">@_justdorith</a></p>
-  <p>Runs repérés sur <a href="https://www.adidas.fr/adidasrunners/explore" target="_blank" rel="noopener">adidas Runners</a>, à l'heure de Paris.</p>
+  <p>Runs repérés sur <a href="https://www.adidas.fr/adidasrunners/explore" target="_blank" rel="noopener">Adidas Runners</a>, à l'heure de Paris.</p>
   <details class="mentions"><summary>Mentions légales et données</summary><div>
     <p><b>Éditeur.</b> Page personnelle, gratuite et sans publicité, tenue à titre non professionnel par @_justdorith. Pour signaler une erreur ou demander un retrait : <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">message sur Instagram</a>.</p>
     <p><b>Hébergeur.</b> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-    <p><b>adidas.</b> Cette page n'est ni tenue, ni validée, ni soutenue par adidas. « adidas » et « adidas Runners » sont des marques du groupe adidas, citées ici pour désigner ses events. En cas d'écart, l'app adidas Running fait foi.</p>
+    <p><b>adidas.</b> Cette page n'est ni tenue, ni validée, ni soutenue par adidas. « adidas » et « Adidas Runners » sont des marques du groupe adidas, citées ici pour désigner ses events. En cas d'écart, l'app adidas Running fait foi.</p>
     <p><b>Données.</b> Pas de compte, de cookie, de traceur, de statistiques ni de publicité. La page ne contacte que GitHub, qui <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener">garde l'adresse IP des visiteurs</a> pour des raisons de sécurité. adidas, WhatsApp, Instagram ou ton agenda ne s'ouvrent que si tu touches leur lien.</p>
   </div></details>
 </footer>
@@ -160,8 +160,8 @@ const court=d=>f(d,{weekday:'short',day:'numeric',month:'short'});
 const ecart=(d,now)=>{const n=x=>{const [j,m,a]=jour(x).split('/');return Date.UTC(a,m-1,j)/864e5};return n(d)-n(now)};
 const lien=r=>'https://www.runtastic.com/groups/'+encodeURIComponent(r.groupeId)+'/events/'+encodeURIComponent(r.id);
 const km=r=>r.km?String(r.km).replace('.',',')+' km':'';
-const message=r=>`🏃 Run virtuel adidas Runners : ${r.titre}${r.km?` (${km(r)})`:''}\n📅 ${cap(f(r.d,{weekday:'long'}))} ${f(r.d,{day:'2-digit',month:'2-digit'})}, de ${heure(r.d)} à ${heure(r.e)}\n✅ Validation dans l'app dès ${heure(r.v)}${jour(r.v)===jour(r.d)?'':' la veille'}\n👉 ${lien(r)}`;
-const recap=l=>'🏃 Prochains runs virtuels adidas Runners\n\n'+l.map(r=>`${r.titre}${r.km?` (${km(r)})`:''}\n📅 ${cap(f(r.d,{weekday:'long'}))} ${f(r.d,{day:'2-digit',month:'2-digit'})} · ✅ validation ${f(r.v,{weekday:'long'})} dès ${heure(r.v)}\n👉 ${lien(r)}`).join('\n\n');
+const message=r=>`🏃 Run virtuel Adidas Runners : ${r.titre}${r.km?` (${km(r)})`:''}\n📅 ${cap(f(r.d,{weekday:'long'}))} ${f(r.d,{day:'2-digit',month:'2-digit'})}, de ${heure(r.d)} à ${heure(r.e)}\n✅ Validation dans l'app dès ${heure(r.v)}${jour(r.v)===jour(r.d)?'':' la veille'}\n👉 ${lien(r)}`;
+const recap=l=>'🏃 Prochains runs virtuels Adidas Runners\n\n'+l.map(r=>`${r.titre}${r.km?` (${km(r)})`:''}\n📅 ${cap(f(r.d,{weekday:'long'}))} ${f(r.d,{day:'2-digit',month:'2-digit'})} · ✅ validation ${f(r.v,{weekday:'long'})} dès ${heure(r.v)}\n👉 ${lien(r)}`).join('\n\n');
 const reste=ms=>{const t=Math.max(1,Math.ceil(ms/MIN)),j=Math.floor(t/1440),h=Math.floor(t/60);return j?`${j} j ${Math.floor(t%1440/60)} h`:h?`${h} h ${String(t%60).padStart(2,'0')}`:`${t} min`};
 const S=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I={part:S('<path d="M12 3.5v11.5M7.8 7.4 12 3.2l4.2 4.2"/><path d="M5 11.5v7a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5v-7"/>'),cal:S('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 12.8v5M9.5 15.3h5"/>'),wa:S('<path d="M4 19.8l1.4-4.2A8 8 0 1 1 8.6 18.6L4 19.8z"/><path d="M9 10h6M9 13.2h3.6"/>'),copie:S('<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/>'),lien:S('<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>'),run:S('<circle cx="13.5" cy="4.6" r="1.7"/><path d="M4.5 17.6l4.6.9.8-1.6M14.6 21v-4l-3.8-2.9 1-5.6M7.5 12.2V9.3l4.4-1 2.9 2.9 2.9 1"/>')};
