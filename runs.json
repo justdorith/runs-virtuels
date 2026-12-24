@@ -1,5 +1,5 @@
 {
-"maj": "2026-12-24T22:11:11Z",
+"maj": "2026-12-24T23:08:37Z",
 "scan": {
 "groupes": 58,
 "lus": 58,
@@ -7,25 +7,14 @@
 },
 "runs": [
 {
-"id": "bb2a641b-27d7-4486-bb70-647e8e6ad02e",
-"groupe": "Global",
-"groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
-"titre": "City Flow Tempo",
-"debut": "2026-12-23T23:00:00.000Z",
-"fin": "2026-12-24T22:59:00.000Z",
-"km": 5,
-"vu": null
-},
-{
 "id": "9f9a2a02-29db-4a0b-820d-6eeb5059f4d2",
 "groupe": "Buenos Aires",
 "groupeId": "76453e06-ffcb-47cb-a250-e349c1c590ae",
-"titre": "ADVANCED - TEMPO RUN",
+"titre": "Advanced🏃🏼 - Tempo Run",
 "debut": "2026-12-24T23:00:00.000Z",
 "fin": "2026-12-25T01:00:00.000Z",
 "km": 8,
-"vu": "2026-12-24T22:44:39Z",
-"app": true
+"vu": "2026-12-24T22:44:39Z"
 },
 {
 "id": "60846cdb-ea35-48bf-8cbf-439d46c27dcb",
