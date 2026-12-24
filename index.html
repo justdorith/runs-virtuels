@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Si le style ou le script change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XSNS8KJrLoqyL6F+EbFL3WRyj3q65f/M6dtp59dRqO8='; style-src 'sha256-paelXbvjUUqxksIaW/LbVYVsU+F5E597h7HASWE63bE='; font-src 'self'; img-src 'self'; connect-src 'self' https://runs-virtuels-notifs.justdorith.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r8Kk8BPtahMtSnUR7A7BLSymtk6LzGrFxpPsaNE8uaM='; style-src 'sha256-paelXbvjUUqxksIaW/LbVYVsU+F5E597h7HASWE63bE='; font-src 'self'; img-src 'self'; connect-src 'self' https://runs-virtuels-notifs.justdorith.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runs virtuels Adidas Runners (non officiel)</title>
@@ -282,12 +282,12 @@ async function valide(){
 $('cloche').addEventListener('click',reglages);
 $('choix').addEventListener('change',e=>{if(e.target.closest('.sw'))bouton()});
 $('choix').addEventListener('click',e=>{if(e.target.closest('#valide'))valide()});
-// déjà abonné : remet l'abonnement d'aplomb si le navigateur l'a changé, et une fois par semaine
+// déjà abonné : remet l'abonnement d'aplomb si le navigateur l'a changé, et une fois par jour
 async function entretien(){
   const c=NOTIF&&peut&&lis();if(!c)return;
   if(Notification.permission!=='granted'){mets(null);return cloche()}
   const s=await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
-  if(s?.endpoint!==c.e||Date.now()-c.t>7*1440*MIN)await inscris(c);
+  if(s?.endpoint!==c.e||Date.now()-c.t>1440*MIN)await inscris(c);
 }
 cloche();entretien().catch(()=>{});
 

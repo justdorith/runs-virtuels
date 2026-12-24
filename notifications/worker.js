@@ -8,6 +8,8 @@ const MIN = 6e4, LOT = 20, PLACES = 5000;
 // seuls services de notification acceptés : Google, Mozilla, Apple, Microsoft
 const SERVICES = /^(fcm\.googleapis\.com|jmt17\.google\.com|updates\.push\.services\.mozilla\.com|([a-z0-9-]+\.)+push\.apple\.com|([a-z0-9-]+\.)+notify\.windows\.com)$/;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+// un abonnement tout neuf est parfois refusé (404 ou 410) le temps que Google le reconnaisse : on insiste, en secondes, pendant 40 minutes environ
+const INSISTE = [5, 10, 20, 40, 60, 120, 300, 600, 1200], RELANCE = [60, 180, 540];
 // réglages d'essai, absents en ligne
 const essai = env => (env.ESSAI ? JSON.parse(env.ESSAI) : {});
 
@@ -159,10 +161,13 @@ export class Agence extends DurableObject {
       const b = this.lis("bilan") ?? { recues: 0, partis: 0, echecs: 0 };
       await Promise.all(lot.map(async x => {
         const [code, detail] = await this.pousse(x, t);
-        if (code >= 200 && code < 300) { b.recues++; this.sql.exec("DELETE FROM file WHERE id=?", x.id); }
-        else if (code === 404 || code === 410 || (code >= 400 && code < 429 && x.bienvenue)) { b.partis++; if (code !== 404 && code !== 410) b.dernier = { quand: t, service: new URL(x.endpoint).host, code, detail }; this.retire(x.endpoint); }
-        else if ((!code || code === 429 || code >= 500) && x.essais < 3) this.sql.exec("UPDATE file SET essais=essais+1, apres=? WHERE id=?", t + [1, 3, 9][x.essais] * MIN, x.id);
-        else { b.echecs++; b.dernier = { quand: t, service: new URL(x.endpoint).host, code, detail }; this.sql.exec("DELETE FROM file WHERE id=?", x.id); }
+        if (code >= 200 && code < 300) { b.recues++; this.sql.exec("DELETE FROM file WHERE id=?", x.id); return; }
+        b.dernier = { quand: t, service: new URL(x.endpoint).host, code, detail };
+        const refus = code === 404 || code === 410, neuf = x.bienvenue || (refus && this.attend(x.endpoint));
+        const pause = neuf ? (essai(this.env).insiste ?? INSISTE)[x.essais] : !refus && (!code || code === 429 || code >= 500) ? RELANCE[x.essais] : 0;
+        if (pause) this.sql.exec("UPDATE file SET essais=essais+1, apres=? WHERE id=?", Date.now() + pause * 1000, x.id);
+        else if (refus || x.bienvenue) { b.partis++; this.retire(x.endpoint); }
+        else { b.echecs++; this.sql.exec("DELETE FROM file WHERE id=?", x.id); }
       }));
       if (lot.length) this.mets("bilan", b);
       const { a } = this.sql.exec("SELECT MIN(apres) AS a FROM file").one();
@@ -170,6 +175,8 @@ export class Agence extends DurableObject {
     } finally { this.occupe = false; }
   }
   alarm() { return this.envoie(); }
+  // le message de bienvenue n'est pas encore passé : l'abonnement est trop jeune pour être jugé
+  attend(e) { return [...this.sql.exec("SELECT 1 FROM file WHERE endpoint=? AND bienvenue=1", e)].length > 0; }
   async pousse(x, t) {
     try {
       const r = await fetch(x.endpoint, {
