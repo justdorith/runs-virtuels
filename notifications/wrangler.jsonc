@@ -1,0 +1,11 @@
+{
+  "name": "runs-virtuels-notifs",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["* * * * *"] },
+  "durable_objects": { "bindings": [{ "name": "AGENCE", "class_name": "Agence" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Agence"] }],
+  // journaux : seulement les erreurs du service, pas les visites (donc aucune adresse IP)
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}

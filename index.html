@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Si le style ou le script change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+GOG8XXG1/G96oIqiwagEesgKRKjd3n9afSIhhyR6z8='; style-src 'sha256-nrIb+f/37eZzfLices2hGr+ic3ohIKGHs8xpBMXpk9M='; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9wCmKC4IcfKxRy5FIWbHnPTrdCMToEiJmvcw2XbK2E='; style-src 'sha256-paelXbvjUUqxksIaW/LbVYVsU+F5E597h7HASWE63bE='; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runs virtuels Adidas Runners (non officiel)</title>
@@ -22,6 +22,7 @@
 <meta property="og:image:alt" content="Runs virtuels Adidas Runners, agenda non officiel par @_justdorith">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Runs virtuels">
 <meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
@@ -98,6 +99,11 @@ dialog h2{padding:8px 10px 0;font-size:17px;font-weight:700;letter-spacing:-.02e
 #nbneufs{margin-left:4px;vertical-align:3px}.chip.neuf{background:var(--accent)!important;color:var(--on-accent)!important}.spec.neuf{background:var(--accent);color:var(--on-accent)}
 .mentions{margin:14px auto 0;max-width:640px;text-align:left}.mentions summary{min-height:44px;display:grid;place-items:center;text-align:center;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;list-style:none}.mentions summary::-webkit-details-marker{display:none}.mentions summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
 .mentions div{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}.mentions b{color:var(--ink-2);font-weight:650}
+.pv{margin:-16px 0 30px}.pv .mi{min-height:66px;padding:11px 16px;background:var(--surface);border-radius:20px;box-shadow:var(--sh1)}.pv .mi:hover{background:var(--surface-2)}.pv .rond{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--mint-soft)}.pv .rond svg{width:20px;height:20px;color:var(--mint)}.pv.on .rond{background:var(--mint)}.pv.on .rond svg{color:var(--surface)}
+.sw{display:flex;align-items:center;gap:14px;min-height:66px;padding:11px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;cursor:pointer}.sw span{flex:1}.sw b{display:block;font-weight:650;line-height:1.3}.sw small,.astuce{color:var(--muted);font-size:13px}.astuce{padding:2px 10px 0}
+.sw input{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:50px;height:30px;margin:0;border-radius:999px;background:var(--line-strong);transition:background .15s;cursor:pointer}.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .15s}.sw input:checked{background:var(--mint)}.sw input:checked::after{transform:translateX(20px)}.sw input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.go.plein{width:100%;min-height:48px;margin-top:2px;border:0;cursor:pointer}.go.plein:disabled{opacity:.55;cursor:default;box-shadow:none}
+.etapes{display:grid;gap:12px;padding:2px 10px 8px;counter-reset:n}.etapes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;line-height:28px}.etapes li::before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--mint);background:var(--mint-soft);font-size:14px;font-weight:700}.etapes p{padding-top:3px;line-height:1.45}.etapes svg{width:18px;height:18px;margin:0 2px;vertical-align:-3px}
 </style>
 </head>
 <body>
@@ -122,6 +128,8 @@ dialog h2{padding:8px 10px 0;font-size:17px;font-weight:700;letter-spacing:-.02e
   <ol class="frise" id="frise"></ol>
 </section>
 
+<div class="pv" id="pv" hidden><button class="mi" type="button" id="cloche"><span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9.8a6 6 0 0 1 12 0c0 5.6 2.4 7.2 2.4 7.2H3.6S6 15.4 6 9.8"/><path d="M10 20.2a2.3 2.3 0 0 0 4 0"/></svg></span><span><b id="pvt">Me prévenir</b><small id="pvs"></small></span></button></div>
+
 <p class="vieux" id="vieux" hidden></p>
 
 <section class="bloc" id="nouv" hidden><h2>Nouveaux runs <span class="chip neuf" id="nbneufs" hidden></span></h2><div class="scan"><ul id="neufs"></ul><p id="etat"></p></div></section>
@@ -144,7 +152,8 @@ dialog h2{padding:8px 10px 0;font-size:17px;font-weight:700;letter-spacing:-.02e
     <p><b>Éditeur.</b> Page personnelle, gratuite et sans publicité, tenue à titre non professionnel par @_justdorith. Pour signaler une erreur ou demander un retrait : <a href="https://www.instagram.com/_justdorith" target="_blank" rel="noopener">message sur Instagram</a>.</p>
     <p><b>Hébergeur.</b> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
     <p><b>adidas.</b> Cette page n'est ni tenue, ni validée, ni soutenue par adidas. « adidas » et « Adidas Runners » sont des marques du groupe adidas, citées ici pour désigner ses events. En cas d'écart, l'app adidas Running fait foi.</p>
-    <p><b>Données.</b> Pas de compte, de cookie, de traceur, de statistiques ni de publicité. La page ne contacte que GitHub, qui <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener">garde l'adresse IP des visiteurs</a> pour des raisons de sécurité. adidas, WhatsApp, Instagram ou ton agenda ne s'ouvrent que si tu touches leur lien.</p>
+    <p><b>Données.</b> Pas de compte, de cookie, de traceur, de statistiques ni de publicité. La page ne contacte que GitHub, qui <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener">garde l'adresse IP des visiteurs</a> pour des raisons de sécurité<span class="dn" hidden>, et Cloudflare si tu actives les notifications</span>. adidas, WhatsApp, Instagram ou ton agenda ne s'ouvrent que si tu touches leur lien.</p>
+    <p class="dn" hidden><b>Notifications.</b> Seulement si tu les actives. Ton navigateur crée alors une adresse d'envoi, gardée avec tes deux choix chez Cloudflare, sans nom ni numéro. Les messages passent, chiffrés, par Google, Apple, Mozilla ou Microsoft selon ton navigateur. Quand tu les désactives ici, cette adresse est effacée.</p>
   </div></details>
 </footer>
 <noscript><p class="nof">Active JavaScript pour afficher la liste, ou ouvre l'app adidas Running.</p></noscript>
@@ -219,6 +228,68 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#tous')){const now=new Date(),v=runs.filter(r=>r.d>now),l=v.length?v:runs.filter(r=>r.e>now);return partage('Partager tous les runs',`${l.length} run${l.length>1?'s':''} ${v.length?'à venir ':''}dans un seul message`,recap(l),PAGE,'Cette page, à partager')}
   if(e.target.closest('#fermer')||e.target===$('feuille')||e.target.closest('a.mi'))$('feuille').close();
 });
+
+// ----- « Me prévenir » : adresse du service d'envoi (dossier notifications). Vide, le bouton reste caché. À remettre aussi dans connect-src, tout en haut.
+const NOTIF='';
+const UA=navigator.userAgent,iOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),appli=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const integre=/Instagram|FBAN|FBAV|FB_IAB|Snapchat|TikTok|musical_ly|Bytedance|LinkedInApp|MicroMessenger|; wv\)/.test(UA),peut='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const lis=()=>{try{return JSON.parse(localStorage.getItem('notif'))}catch{return null}},mets=v=>{try{v?localStorage.setItem('notif',JSON.stringify(v)):localStorage.removeItem('notif')}catch{}};
+const actif=()=>peut&&Notification.permission==='granted'?lis():null;
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),oct=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const service=(ou,corps)=>fetch(NOTIF+ou,corps?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corps)}:{}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+function cloche(){
+  const c=actif();$('pv').hidden=!NOTIF;$('pv').classList.toggle('on',!!c);for(const x of document.querySelectorAll('.dn'))x.hidden=!NOTIF;
+  $('pvt').textContent=c?'Notifications activées':'Me prévenir';$('pvs').textContent=c?cap([c.avant&&'30 min avant chaque run',c.nouveaux&&'nouveaux runs'].filter(Boolean).join(' · ')):'Reçois une notification, même site fermé';
+}
+function reglages(){
+  const etapes=(...l)=>'<ol class="etapes">'+l.map(x=>`<li><p>${x}</p></li>`).join('')+'</ol>',lienPage=[ligne(I.lien,'Copier le lien','À coller dans ton navigateur'),{'Copier le lien':[PAGE,'Lien copié ✓']}];
+  if(integre)return feuille("Ouvre d'abord la page dans ton navigateur","Dans la fenêtre d'une autre app, comme Instagram, les notifications ne marchent pas.",etapes('Touche ••• ou ⋮ en haut de l\'écran.','Choisis « Ouvrir dans le navigateur ».')+lienPage[0],lienPage[1]);
+  if(iOS&&!appli)return feuille("Ajoute d'abord le site à ton écran d'accueil","Sur iPhone et iPad, les notifications ne marchent que depuis l'icône du site.",etapes(`Touche ${I.part} Partager, parfois rangé dans •••.`,"Choisis « Sur l'écran d'accueil », puis « Ajouter ».",'Ouvre le site avec sa nouvelle icône et touche « Me prévenir ».'),{});
+  if(!peut)return feuille('Notifications impossibles ici',iOS?'Mets ton appareil à jour : il faut iOS 16.4 ou plus récent.':'Ouvre la page dans Chrome, Edge, Firefox ou Safari.',iOS?'':lienPage[0],lienPage[1]);
+  if(Notification.permission==='denied')return feuille('Les notifications sont bloquées','Autorise-les, puis reviens ici.',iOS?etapes("Ouvre les Réglages de l'appareil.",'Touche Notifications, puis Runs virtuels.','Active « Autoriser les notifications ».'):appli?etapes("Appuie longtemps sur l'icône du site.",'Touche Infos, puis Notifications.','Autorise-les.'):etapes("Touche l'icône à gauche de l'adresse du site.",'Ouvre Autorisations, puis Notifications.','Choisis Autoriser.'),{});
+  const c=actif(),sw=(id,b,s,v)=>`<label class="sw"><span><b>${b}</b><small>${s}</small></span><input type="checkbox" role="switch" id="${id}"${v?' checked':''}></label>`;
+  feuille('Me prévenir','Choisis ce que tu veux recevoir.',sw('nav','30 minutes avant chaque run','Au moment où la validation ouvre',c?c.avant:true)+sw('nnv','Les nouveaux runs','Vers midi, les jours où il y en a',c?c.nouveaux:true)+'<button class="go plein" type="button" id="valide"></button>'+(c&&!appli&&/Android/.test(UA)?"<p class=\"astuce\">Pour être sûr de les garder, ajoute aussi le site à ton écran d'accueil (menu ⋮).</p>":''),{});
+  bouton();
+}
+const coches=()=>({avant:$('nav').checked,nouveaux:$('nnv').checked});
+function bouton(){const c=coches(),un=c.avant||c.nouveaux,deja=!!actif();$('valide').disabled=!un&&!deja;$('valide').textContent=!deja?'Activer':un?'Enregistrer':'Désactiver'}
+async function inscris(c){
+  const reg=await navigator.serviceWorker.register('sw.js?s='+encodeURIComponent(NOTIF));await navigator.serviceWorker.ready;
+  const {cle}=await service('/cle'),ancien=lis()?.e;let s=await reg.pushManager.getSubscription();
+  if(s?.options?.applicationServerKey&&b64(s.options.applicationServerKey)!==cle){await s.unsubscribe();s=null}
+  s??=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:oct(cle)});
+  await service('/abonnement',{endpoint:s.endpoint,p256dh:b64(s.getKey('p256dh')),auth:b64(s.getKey('auth')),avant:c.avant,nouveaux:c.nouveaux,ancien:ancien&&ancien!==s.endpoint?ancien:null});
+  mets({avant:c.avant,nouveaux:c.nouveaux,e:s.endpoint,t:Date.now()});
+}
+async function quitte(){
+  const s=await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription(),e=s?.endpoint||lis()?.e;
+  mets(null);await s?.unsubscribe();if(e)await service('/desabonnement',{endpoint:e}).catch(()=>{});
+}
+async function valide(){
+  const c=coches(),fin=!c.avant&&!c.nouveaux,deja=!!actif();
+  // la question du téléphone doit partir pendant l'appui, sinon Safari la refuse
+  const oui=fin||Notification.requestPermission();
+  $('valide').disabled=true;$('valide').textContent='Un instant…';
+  try{
+    await oui;
+    if(fin)await quitte();
+    else if(Notification.permission==='granted')await inscris(c);
+    else{reglages();if(Notification.permission!=='denied')$('fs').textContent="Il faut répondre « Autoriser » à la question de ton téléphone.";return}
+    $('feuille').close();avis(fin?'Notifications désactivées':deja?'Choix enregistrés ✓':'Notifications activées ✓');
+  }catch{bouton();$('fs').textContent="Ça n'a pas marché. Vérifie ta connexion et réessaie."}
+  cloche();
+}
+$('cloche').addEventListener('click',reglages);
+$('choix').addEventListener('change',e=>{if(e.target.closest('.sw'))bouton()});
+$('choix').addEventListener('click',e=>{if(e.target.closest('#valide'))valide()});
+// déjà abonné : remet l'abonnement d'aplomb si le navigateur l'a changé, et une fois par semaine
+async function entretien(){
+  const c=NOTIF&&peut&&lis();if(!c)return;
+  if(Notification.permission!=='granted'){mets(null);return cloche()}
+  const s=await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+  if(s?.endpoint!==c.e||Date.now()-c.t>7*1440*MIN)await inscris(c);
+}
+cloche();entretien().catch(()=>{});
 
 // la liste vient de runs.json, à côté de cette page : aucun autre site n'est contacté
 const charge=()=>{lu=Date.now();return fetch('runs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const m=new Date(j.maj);if(isNaN(m))throw 'date';maj=m;const n=x=>Number.isInteger(x)&&x>0&&x<1000?x:0;scan={g:n(j.scan?.groupes),l:n(j.scan?.lus)};runs=filtre(j.runs);dessine()}).catch(()=>{if(!maj){$('maj').textContent='Liste indisponible';$('date').textContent="La liste ne s'est pas chargée. Recharge la page dans un instant."}})};
