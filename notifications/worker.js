@@ -108,7 +108,7 @@ export class Agence extends DurableObject {
   }
   async relis(t) {
     try {
-      const r = await fetch(`${essai(this.env).liste ?? LISTE}?n=${t}`, { signal: AbortSignal.timeout(8000) });
+      const r = await fetch(`${essai(this.env).liste ?? LISTE}?n=${t}`, { headers: { "User-Agent": "runs-virtuels-notifs" }, signal: AbortSignal.timeout(8000) });
       if (!r.ok) throw new Error("runs.json illisible, code " + r.status);
       const j = await r.json();
       if (!Array.isArray(j.runs)) throw new Error("runs.json sans liste");
@@ -160,7 +160,7 @@ export class Agence extends DurableObject {
       await Promise.all(lot.map(async x => {
         const [code, detail] = await this.pousse(x, t);
         if (code >= 200 && code < 300) { b.recues++; this.sql.exec("DELETE FROM file WHERE id=?", x.id); }
-        else if (code === 404 || code === 410 || (code >= 400 && code < 429 && x.bienvenue)) { b.partis++; if (code < 404) b.dernier = { quand: t, service: new URL(x.endpoint).host, code, detail }; this.retire(x.endpoint); }
+        else if (code === 404 || code === 410 || (code >= 400 && code < 429 && x.bienvenue)) { b.partis++; if (code !== 404 && code !== 410) b.dernier = { quand: t, service: new URL(x.endpoint).host, code, detail }; this.retire(x.endpoint); }
         else if ((!code || code === 429 || code >= 500) && x.essais < 3) this.sql.exec("UPDATE file SET essais=essais+1, apres=? WHERE id=?", t + [1, 3, 9][x.essais] * MIN, x.id);
         else { b.echecs++; b.dernier = { quand: t, service: new URL(x.endpoint).host, code, detail }; this.sql.exec("DELETE FROM file WHERE id=?", x.id); }
       }));

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Si le style ou le script change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9wCmKC4IcfKxRy5FIWbHnPTrdCMToEiJmvcw2XbK2E='; style-src 'sha256-paelXbvjUUqxksIaW/LbVYVsU+F5E597h7HASWE63bE='; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XSNS8KJrLoqyL6F+EbFL3WRyj3q65f/M6dtp59dRqO8='; style-src 'sha256-paelXbvjUUqxksIaW/LbVYVsU+F5E597h7HASWE63bE='; font-src 'self'; img-src 'self'; connect-src 'self' https://runs-virtuels-notifs.justdorith.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runs virtuels Adidas Runners (non officiel)</title>
@@ -230,7 +230,7 @@ document.addEventListener('click',e=>{
 });
 
 // ----- « Me prévenir » : adresse du service d'envoi (dossier notifications). Vide, le bouton reste caché. À remettre aussi dans connect-src, tout en haut.
-const NOTIF='';
+const NOTIF='https://runs-virtuels-notifs.justdorith.workers.dev';
 const UA=navigator.userAgent,iOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),appli=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const integre=/Instagram|FBAN|FBAV|FB_IAB|Snapchat|TikTok|musical_ly|Bytedance|LinkedInApp|MicroMessenger|; wv\)/.test(UA),peut='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const lis=()=>{try{return JSON.parse(localStorage.getItem('notif'))}catch{return null}},mets=v=>{try{v?localStorage.setItem('notif',JSON.stringify(v)):localStorage.removeItem('notif')}catch{}};
