@@ -1,21 +1,11 @@
 {
-"maj": "2026-12-23T16:29:52Z",
+"maj": "2026-12-24T10:56:37Z",
 "scan": {
 "groupes": 58,
 "lus": 58,
-"nouveaux": 0
+"nouveaux": 2
 },
 "runs": [
-{
-"id": "682f1bff-b847-4617-9a6d-66061e3e3deb",
-"groupe": "Barcelona",
-"groupeId": "4eecaa6e-e90c-4b9a-8541-1e55b4df5d88",
-"titre": "RUNVENT - DAY 23",
-"debut": "2026-12-23T05:00:00.000Z",
-"fin": "2026-12-23T22:00:00.000Z",
-"km": 15,
-"vu": null
-},
 {
 "id": "bb2a641b-27d7-4486-bb70-647e8e6ad02e",
 "groupe": "Global",
@@ -47,6 +37,16 @@
 "vu": null
 },
 {
+"id": "6bdf52d5-3fde-43c2-a5b5-46381d5e8c39",
+"groupe": "Bucharest",
+"groupeId": "234707b7-6b37-4450-9a91-7273c59a9826",
+"titre": "VIRTUAL EASY RUN",
+"debut": "2026-12-26T05:00:00.000Z",
+"fin": "2026-12-26T21:59:00.000Z",
+"km": 6,
+"vu": "2026-12-24T10:56:37Z"
+},
+{
 "id": "5dc76394-6275-473f-9371-3c5ee3fc71db",
 "groupe": "Global",
 "groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
@@ -55,6 +55,16 @@
 "fin": "2026-12-27T22:59:00.000Z",
 "km": 5,
 "vu": null
+},
+{
+"id": "87a50abe-3837-4624-84e3-f505736561b5",
+"groupe": "Bucharest",
+"groupeId": "234707b7-6b37-4450-9a91-7273c59a9826",
+"titre": "VIRTUAL LONG RUN",
+"debut": "2026-12-27T05:00:00.000Z",
+"fin": "2026-12-27T21:59:00.000Z",
+"km": 12,
+"vu": "2026-12-24T10:56:37Z"
 },
 {
 "id": "59570f63-10fc-498b-ab04-1f14c07349d2",
