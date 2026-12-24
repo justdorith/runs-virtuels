@@ -17,6 +17,16 @@
 "vu": null
 },
 {
+"id": "9f9a2a02-29db-4a0b-820d-6eeb5059f4d2",
+"groupe": "Buenos Aires",
+"groupeId": "76453e06-ffcb-47cb-a250-e349c1c590ae",
+"titre": "ADVANCED - TEMPO RUN",
+"debut": "2026-12-24T23:00:00.000Z",
+"fin": "2026-12-25T01:00:00.000Z",
+"km": 8,
+"vu": "2026-12-24T22:44:39Z"
+},
+{
 "id": "60846cdb-ea35-48bf-8cbf-439d46c27dcb",
 "groupe": "Global",
 "groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
