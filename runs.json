@@ -3,7 +3,7 @@
 "scan": {
 "groupes": 58,
 "lus": 58,
-"nouveaux": 1
+"nouveaux": 0
 },
 "runs": [
 {
@@ -25,16 +25,6 @@
 "fin": "2026-12-26T22:59:00.000Z",
 "km": 5,
 "vu": null
-},
-{
-"id": "cffeb670-1f2c-4609-b964-7151ef142152",
-"groupe": "Bengaluru",
-"groupeId": "2e012594-d3fb-4185-b12b-78dead3499a3",
-"titre": "WWWr",
-"debut": "2026-12-26T01:15:00.000Z",
-"fin": "2026-12-26T02:15:00.000Z",
-"km": 0,
-"vu": "2026-12-24T22:11:11Z"
 },
 {
 "id": "6bdf52d5-3fde-43c2-a5b5-46381d5e8c39",
