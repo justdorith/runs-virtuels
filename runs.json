@@ -1,9 +1,9 @@
 {
-"maj": "2026-12-24T13:12:41Z",
+"maj": "2026-12-24T22:11:11Z",
 "scan": {
 "groupes": 58,
 "lus": 58,
-"nouveaux": 0
+"nouveaux": 1
 },
 "runs": [
 {
@@ -17,16 +17,6 @@
 "vu": null
 },
 {
-"id": "bc3863eb-b59b-4e16-ab9d-584f20afb5fe",
-"groupe": "Barcelona",
-"groupeId": "4eecaa6e-e90c-4b9a-8541-1e55b4df5d88",
-"titre": "RUNVENT - DAY 24",
-"debut": "2026-12-24T05:00:00.000Z",
-"fin": "2026-12-24T22:00:00.000Z",
-"km": 24,
-"vu": null
-},
-{
 "id": "60846cdb-ea35-48bf-8cbf-439d46c27dcb",
 "groupe": "Global",
 "groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
@@ -35,6 +25,16 @@
 "fin": "2026-12-26T22:59:00.000Z",
 "km": 5,
 "vu": null
+},
+{
+"id": "cffeb670-1f2c-4609-b964-7151ef142152",
+"groupe": "Bengaluru",
+"groupeId": "2e012594-d3fb-4185-b12b-78dead3499a3",
+"titre": "WWWr",
+"debut": "2026-12-26T01:15:00.000Z",
+"fin": "2026-12-26T02:15:00.000Z",
+"km": 0,
+"vu": "2026-12-24T22:11:11Z"
 },
 {
 "id": "6bdf52d5-3fde-43c2-a5b5-46381d5e8c39",
