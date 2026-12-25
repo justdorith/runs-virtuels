@@ -7,16 +7,6 @@
 },
 "runs": [
 {
-"id": "9f9a2a02-29db-4a0b-820d-6eeb5059f4d2",
-"groupe": "Buenos Aires",
-"groupeId": "76453e06-ffcb-47cb-a250-e349c1c590ae",
-"titre": "Advanced🏃🏼 - Tempo Run",
-"debut": "2026-12-24T23:00:00.000Z",
-"fin": "2026-12-25T01:00:00.000Z",
-"km": 8,
-"vu": "2026-12-24T22:44:39Z"
-},
-{
 "id": "60846cdb-ea35-48bf-8cbf-439d46c27dcb",
 "groupe": "Global",
 "groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
@@ -35,6 +25,17 @@
 "fin": "2026-12-26T21:59:00.000Z",
 "km": 6,
 "vu": "2026-12-24T10:56:37Z"
+},
+{
+"id": "280f825b-bdb3-4c9a-a685-eab4de2792cd",
+"groupe": "Buenos Aires",
+"groupeId": "76453e06-ffcb-47cb-a250-e349c1c590ae",
+"titre": "Advanced🏃🏼 - Fondo",
+"debut": "2026-12-26T23:00:00.000Z",
+"fin": "2026-12-27T01:00:00.000Z",
+"km": 14,
+"vu": "2026-12-25T07:29:50Z",
+"app": true
 },
 {
 "id": "5dc76394-6275-473f-9371-3c5ee3fc71db",
