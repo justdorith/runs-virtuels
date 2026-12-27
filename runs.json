@@ -1,42 +1,11 @@
 {
-"maj": "2026-12-26T10:59:47Z",
+"maj": "2026-12-27T11:00:20Z",
 "scan": {
 "groupes": 58,
-"lus": 58,
+"lus": 38,
 "nouveaux": 0
 },
 "runs": [
-{
-"id": "60846cdb-ea35-48bf-8cbf-439d46c27dcb",
-"groupe": "Global",
-"groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
-"titre": "Crew Energy Session",
-"debut": "2026-12-25T23:00:00.000Z",
-"fin": "2026-12-26T22:59:00.000Z",
-"km": 5,
-"vu": null
-},
-{
-"id": "6bdf52d5-3fde-43c2-a5b5-46381d5e8c39",
-"groupe": "Bucharest",
-"groupeId": "234707b7-6b37-4450-9a91-7273c59a9826",
-"titre": "VIRTUAL EASY RUN",
-"debut": "2026-12-26T05:00:00.000Z",
-"fin": "2026-12-26T21:59:00.000Z",
-"km": 6,
-"vu": "2026-12-24T10:56:37Z"
-},
-{
-"id": "280f825b-bdb3-4c9a-a685-eab4de2792cd",
-"groupe": "Buenos Aires",
-"groupeId": "76453e06-ffcb-47cb-a250-e349c1c590ae",
-"titre": "Advanced🏃🏼 - Fondo",
-"debut": "2026-12-26T23:00:00.000Z",
-"fin": "2026-12-27T01:00:00.000Z",
-"km": 14,
-"vu": "2026-12-25T07:29:50Z",
-"app": true
-},
 {
 "id": "5dc76394-6275-473f-9371-3c5ee3fc71db",
 "groupe": "Global",
