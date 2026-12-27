@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Si le style ou le script change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v6eJuULg2l/iRC0vmvbA1YC7/AX1URQIrSqKINyDy/o='; style-src 'sha256-sr9M4PbMOB6nyVdoTWFGnr6HLpXsZ6Xplt0HDMiy1o0='; font-src 'self'; img-src 'self'; connect-src 'self' https://runs-virtuels-notifs.justdorith.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fok345ebFknB3u+4UuYqqPj1Aq6ZGsud+In8Mx6yonk='; style-src 'sha256-gYESQpu7aj2b5KC5zBjubOcuvF8wxkIyabDOw7cFbBU='; font-src 'self'; img-src 'self'; connect-src 'self' https://runs-virtuels-notifs.justdorith.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runs virtuels Adidas Runners (non officiel)</title>
@@ -61,12 +61,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .frise li{display:grid;grid-template-columns:60px 20px minmax(0,1fr);column-gap:8px}
 .h{padding-top:12px;text-align:right;font-size:19px;font-weight:750;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
 .rail{position:relative}.rail::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--line-strong);opacity:.7}
-.frise li:first-child .rail::before{top:20px}.frise li:last-child .rail::before{bottom:auto;height:20px}
+.frise li:first-child .rail::before{top:20px}.frise li:last-child .rail::before{bottom:auto;height:20px}.frise li:only-child .rail::before{bottom:24px;height:auto}
 .rail i{position:absolute;left:3.5px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
 .frise li+li .rail i{border-color:var(--line-strong)}.frise li.ouv .rail i{border-color:var(--accent)}.la .rail i{background:var(--accent)}.la .rail i::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:var(--accent);animation:ping 2s ease-out infinite}@keyframes ping{from{opacity:.5}to{opacity:0;transform:scale(2.6)}}
 .carte{display:grid;gap:8px;margin:2px 0 12px;padding:14px 16px;background:color-mix(in srgb,var(--surface) 86%,transparent);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh1)}
 .la .carte{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 11%,transparent)}
-.carte h3{font-size:18px;font-weight:650;letter-spacing:-.018em;line-height:1.25;overflow-wrap:anywhere}.carte p{color:var(--ink-2)}
+.frise li.ec .rail i{border-color:var(--mint);background:var(--mint)}.ec .rail i::after{background:var(--mint)}.ec .carte{border-color:color-mix(in srgb,var(--mint) 45%,var(--line));background:linear-gradient(135deg,var(--mint-soft),var(--surface) 80%);box-shadow:var(--sh1)}.ec .h{padding-top:4px}.h small{display:block;font-size:11.5px;font-weight:600;letter-spacing:0;line-height:14px;color:var(--muted)}
+.carte h3{font-size:18px;font-weight:650;letter-spacing:-.018em;line-height:1.25;overflow-wrap:anywhere}.carte p{color:var(--ink-2)}.carte small{color:var(--muted);font-size:13px}
 .pas{overflow-wrap:anywhere;padding:11px 0 12px;color:var(--ink-2);font-weight:550}
 .specs{display:flex;flex-wrap:wrap;gap:6px}.spec{font-size:13px;font-weight:600;line-height:1.35;color:var(--mint);background:var(--mint-soft);border-radius:8px;padding:3px 9px}.spec.gris{color:var(--ink-2);background:var(--veil)}
 .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
@@ -209,31 +210,34 @@ const filtre=l=>(Array.isArray(l)?l:[]).slice(0,200).map(r=>{const d=new Date(r?
 if(self!==top)document.documentElement.hidden=true;
 
 function dessine(){
-  // en tête : tous les runs à valider en même temps, ceux dont la validation est ouverte ou, à défaut, ceux qui ouvrent ensemble les premiers
-  const now=new Date(),actifs=runs.filter(r=>r.e>now),valables=actifs.filter(r=>now-r.d<60*MIN),ouverts=valables.filter(r=>now>=r.v),la=ouverts.length>0,tete=la?ouverts:valables.filter(r=>+r.v===+valables[0].v),p=tete[0],nb=tete.length,autres=actifs.filter(r=>!tete.includes(r));
+  // en tête, tous les runs du jour : à valider maintenant, puis en cours, puis ceux dont la validation ouvre plus tard aujourd'hui. S'il n'y en a aucun : la prochaine validation
+  const now=new Date(),actifs=runs.filter(r=>r.e>now),ouverts=actifs.filter(r=>now>=r.v&&now-r.d<60*MIN),encours=actifs.filter(r=>now-r.d>=60*MIN).sort((a,b)=>a.e-b.e||b.d-a.d),futurs=actifs.filter(r=>r.v>now);
+  const la=ouverts.length+encours.length>0,suivants=futurs.filter(r=>+r.v===+futurs[0].v),tantot=futurs.filter(r=>!ecart(r.v,now)),avenir=la||tantot.length?tantot:suivants,tete=[...ouverts,...encours,...avenir],autres=futurs.filter(r=>!avenir.includes(r));
   if(maj){const n=ecart(maj,now);$('maj').textContent='Vérifié '+(n===0?'à '+hm(maj):n===-1?'hier':'le '+f(maj,{day:'numeric',month:'short'}));const x=now-maj>36*60*MIN;if(x===$('vieux').hidden){$('vieux').hidden=!x;$('vieux').innerHTML=x?`Dernière vérification le ${f(maj,{day:'numeric',month:'long'})} : il peut manquer des runs récents. <a href="https://www.adidas.fr/adidasrunners/explore" target="_blank" rel="noopener">Voir sur adidas.fr ↗</a>`:''}}
   const recent=r=>r.vu&&now-r.vu<72*60*MIN,neufs=actifs.filter(recent).sort((a,b)=>b.vu-a.vu||a.d-b.d),jr=t=>{const n=ecart(t,now);return n===0?"aujourd'hui":n===-1?'hier':'le '+f(t,{day:'numeric',month:'long'})};
-  const s=[+maj,maj&&ecart(maj,now),...neufs.map(r=>r.id+ecart(new Date(r.vu),now)),tete.map(r=>r.id).join('+'),la,p&&ecart(p.v,now),+f(now,{hour:'2-digit',hourCycle:'h23'}).slice(0,2)>17,...autres.map(r=>r.id+(r.d<=now)+ecart(r.v,now))].join();
+  const s=[+maj,jour(now),...neufs.map(r=>r.id),...ouverts.map(r=>'o'+r.id),...encours.map(r=>'c'+r.id),...futurs.map(r=>r.id)].join();
   if(s!==sig){sig=s;$('tous').hidden=!actifs.length;
-    if(!p){$('jour').textContent='À suivre';$('date').textContent=autres.length?"Aucune nouvelle validation annoncée pour l'instant.":"Aucun run virtuel annoncé pour l'instant.";$('resume').innerHTML='<span class="chip">Prochaine vérification vers midi</span>';$('frise').innerHTML=''}
+    const p=tete[0],nb=tete.length,no=ouverts.length,nc=encours.length;
+    if(!p){$('jour').textContent='À suivre';$('date').textContent="Aucun run virtuel annoncé pour l'instant.";$('resume').innerHTML='<span class="chip">Prochaine vérification vers midi</span>';$('frise').innerHTML=''}
     else{
-      const n=ecart(p.v,now),j=f(p.v,{weekday:'long'}),dm=f(p.v,{day:'numeric',month:'long'});
+      const n=ecart(p.v,now),j=f(p.v,{weekday:'long'}),dm=f(p.v,{day:'numeric',month:'long'}),long=d=>f(d,{weekday:'long',day:'numeric',month:'long'});
       $('jour').textContent=la?'Maintenant':n===0?(+hm(p.v).slice(0,2)>=18?'Ce soir':"Aujourd'hui"):n===1?'Demain':cap(j);
-      $('date').textContent=la?(nb<2?`Validation ouverte depuis ${hm(p.v)}`:tete.every(r=>+r.v===+p.v)?`Validations ouvertes depuis ${hm(p.v)}`:`${nb} validations ouvertes`):n<2?`${cap(j)} ${dm}`:dm;
-      $('resume').innerHTML=`<span class="chip vif" id="compte">${nb>1?nb+' runs à valider':'Valide tout de suite'}</span>${autres.length?`<span class="chip vert">${I.run}${autres.length} autre${autres.length>1?'s':''}</span>`:''}`;
-      const carte=r=>`<div class="carte"><h3>${esc(r.titre)}</h3><p>${la?'Validation ouverte':'Ouverture de la validation'}</p><div class="specs">${r.km?`<span class="spec">${km(r)}</span>`:''}<span class="spec gris">Groupe ${esc(r.groupe)}</span>${recent(r)?'<span class="spec neuf">Nouveau</span>':''}</div><div class="act"><a class="go" href="${esc(lien(r))}" target="_blank" rel="noopener" aria-label="Ouvrir ${esc(r.titre)} dans l'app">Ouvrir ↗</a>${ronds(r)}</div></div>`;
-      const pas=(mot,l,fin='')=>l.length?`<p class="pas">${mot}${l.length<nb?' : '+l.map(r=>esc(r.titre)).join(', '):nb>1?` des ${nb} runs`:' du run'}${fin}</p>`:'';
-      $('frise').innerHTML=[...new Set(tete.flatMap(r=>[+r.v,+r.d,+r.e]))].sort((a,b)=>a-b).map(t=>{
-        const [v,d,e]=['v','d','e'].map(k=>tete.filter(r=>+r[k]===t));
-        return `<li class="${v.length?la?'ouv la':'ouv':''}"><div class="h">${hm(t)}</div><div class="rail"><i></i></div><div>${v.map(carte).join('')}${pas('Début',d,d[0]&&jour(d[0].v)!==jour(t)?', '+f(t,{weekday:'long',day:'numeric',month:'long'}):'')}${pas('Fin',e)}</div></li>`}).join('');
+      $('date').textContent=no?(no<2?`Validation ouverte depuis ${hm(p.v)}`:ouverts.every(r=>+r.v===+p.v)?`Validations ouvertes depuis ${hm(p.v)}`:`${no} validations ouvertes`):nc?`${nc} run${nc>1?'s':''} en cours`:n<2?`${cap(j)} ${dm}`:dm;
+      $('resume').innerHTML=(no||suivants.length?`<span class="chip vif" id="compte">${no>1?no+' runs à valider':'Valide tout de suite'}</span>`:'<span class="chip">Prochaine vérification vers midi</span>')+(autres.length?`<span class="chip vert">${I.run}${autres.length} autre${autres.length>1?'s':''}</span>`:'');
+      const carte=r=>{const c=encours.includes(r);return `<div class="carte"><h3>${esc(r.titre)}</h3><p>${c?`En cours depuis ${ecart(r.d,now)?court(r.d)+' à ':''}${hm(r.d)}${ecart(r.e,now)?', fin '+court(r.e):''}`:ouverts.includes(r)?'Validation ouverte':'Ouverture de la validation'}${nb>1&&!c?`<br><small>${cap(court(r.d))} · ${hm(r.d)}–${hm(r.e)}</small>`:''}</p><div class="specs">${r.km?`<span class="spec">${km(r)}</span>`:''}<span class="spec gris">Groupe ${esc(r.groupe)}</span>${recent(r)?'<span class="spec neuf">Nouveau</span>':''}</div><div class="act"><a class="go" href="${esc(lien(r))}" target="_blank" rel="noopener" aria-label="Ouvrir ${esc(r.titre)} dans l'app">Ouvrir ↗</a>${c?ronds(r).replace(/^.*?<\/button>/,''):ronds(r)}</div></div>`};
+      const rang=(h,x,k='')=>`<li class="${k}"><div class="h">${h}</div><div class="rail"><i></i></div><div>${x}</div></li>`,pas=x=>`<p class="pas">${x}</p>`;
+      const cartes=(l,q,k,avant='')=>[...new Set(l.map(r=>+r[q]))].map(t=>rang(avant+hm(t),l.filter(r=>+r[q]===t).map(carte).join(''),k)).join('');
+      // un seul run : ouverture, début et fin sur la frise. Sinon, une carte par run, avec ses heures
+      $('frise').innerHTML=nb<2&&!nc?rang(hm(p.v),carte(p),no?'ouv la':'ouv')+rang(hm(p.d),pas('Début du run'+(jour(p.v)!==jour(p.d)?', '+long(p.d):'')))+rang(hm(p.e),pas('Fin du run'))
+        :cartes(ouverts,'v','ouv la')+cartes(encours,'e','ouv la ec',"<small>jusqu'à</small>")+cartes(avenir,'v','ouv')+(la&&!avenir.length&&suivants.length?rang(hm(suivants[0].v),pas(`Ensuite : ${suivants.map(r=>esc(r.titre)).join(', ')}, validation ${ecart(suivants[0].v,now)===1?'demain':long(suivants[0].v)}`)):'');
     }
     $('nouv').hidden=!maj;$('nbneufs').hidden=!neufs.length;$('nbneufs').textContent=neufs.length;
     $('neufs').innerHTML=neufs.slice(0,5).map(r=>`<li><div><h3><a href="${esc(lien(r))}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a></h3><small>${[esc(r.groupe),cap(court(r.d)),km(r)].filter(Boolean).map(x=>`<span>${x}</span>`).join(' · ')}</small><small class="date">Ajouté ${jr(new Date(r.vu))}</small></div>${ronds(r).replace(/^.*?<\/button>/,'')}</li>`).join('')+(neufs.length>5?`<li><small>+ ${neufs.length-5} autre${neufs.length>6?'s':''} dans la liste ci-dessous</small></li>`:'');
     if(maj)$('etat').innerHTML=`<i></i>${neufs.length?'':'Rien de nouveau, '}${scan.l?`${scan.l}${scan.g>scan.l?' sur '+scan.g:''} groupes relus`:'dernier scan'} ${ecart(maj,now)?jr(maj)+' ':''}à\u00a0${hm(maj)}`;
     $('suite').hidden=!autres.length;
-    $('liste').innerHTML=autres.map(r=>{const c=r.d<=now,n=ecart(r.v,now),puce=c?'En cours':n<=0?"Aujourd'hui":n===1?'Demain':n+' jours';return `<article class="run${c||n<2?' chaud':''}"><div><p class="quand"><span class="chip">${puce}</span>${recent(r)?'<span class="chip neuf">Nouveau</span>':''}${c?`Jusqu'à ${hm(r.e)}`:`Validation ${court(r.v)} à\u00a0${hm(r.v)}`}</p><h3><a href="${esc(lien(r))}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a></h3><small>${[esc(r.groupe),cap(court(r.d)),`${hm(r.d)}–${hm(r.e)}`,km(r)].filter(Boolean).map(x=>`<span>${x}</span>`).join(' · ')}</small></div>${c?ronds(r).replace(/^.*?<\/button>/,''):ronds(r)}</article>`}).join('');
+    $('liste').innerHTML=autres.map(r=>{const n=ecart(r.v,now);return `<article class="run${n<2?' chaud':''}"><div><p class="quand"><span class="chip">${n===1?'Demain':n+' jours'}</span>${recent(r)?'<span class="chip neuf">Nouveau</span>':''}Validation ${court(r.v)} à\u00a0${hm(r.v)}</p><h3><a href="${esc(lien(r))}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a></h3><small>${[esc(r.groupe),cap(court(r.d)),`${hm(r.d)}–${hm(r.e)}`,km(r)].filter(Boolean).map(x=>`<span>${x}</span>`).join(' · ')}</small></div>${ronds(r)}</article>`}).join('');
   }
-  if(p&&!la)$('compte').textContent=(nb>1?nb+' validations':'Validation')+' dans '+reste(p.v-now);
+  if(!ouverts.length&&suivants.length)$('compte').textContent=(suivants.length>1?suivants.length+' validations':encours.length?'Prochaine validation':'Validation')+' dans '+reste(suivants[0].v-now);
 }
 
 const avis=t=>{const a=$('avis');a.textContent=t;a.classList.add('vu');clearTimeout(avis.t);avis.t=setTimeout(()=>a.classList.remove('vu'),2600)};
