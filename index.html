@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Si le style ou le script change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fok345ebFknB3u+4UuYqqPj1Aq6ZGsud+In8Mx6yonk='; style-src 'sha256-gYESQpu7aj2b5KC5zBjubOcuvF8wxkIyabDOw7cFbBU='; font-src 'self'; img-src 'self'; connect-src 'self' https://runs-virtuels-notifs.justdorith.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oxfJ6a3TAM0V8vrCuhZ6vbWrNdE7HtQLGpF25IEcb1k='; style-src 'sha256-gYESQpu7aj2b5KC5zBjubOcuvF8wxkIyabDOw7cFbBU='; font-src 'self'; img-src 'self'; connect-src 'self' https://runs-virtuels-notifs.justdorith.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runs virtuels Adidas Runners (non officiel)</title>
@@ -161,7 +161,7 @@ dialog h2{padding:8px 10px 0;font-size:17px;font-weight:700;letter-spacing:-.02e
 <section class="bloc"><h2>Comment valider</h2>
   <ol class="mode">
     <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18.5 14v4.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 18.5V7a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span><div><h3>Rejoins l'event</h3><p>Ouvre le lien sur ton téléphone, entre dans le groupe, puis inscris-toi dans l'app adidas Running.</p></div></li>
-    <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9.8a6 6 0 0 1 12 0c0 5.6 2.4 7.2 2.4 7.2H3.6S6 15.4 6 9.8"/><path d="M10 20.2a2.3 2.3 0 0 0 4 0"/></svg></span><div><h3>Valide dès l'ouverture</h3><p>Le check-in apparaît 30 minutes avant le début. L'aide adidas parle d'une limite de 30 ou 60 minutes après, sans préciser pour les runs virtuels.</p></div></li>
+    <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9.8a6 6 0 0 1 12 0c0 5.6 2.4 7.2 2.4 7.2H3.6S6 15.4 6 9.8"/><path d="M10 20.2a2.3 2.3 0 0 0 4 0"/></svg></span><div><h3>Valide dès l'ouverture</h3><p>Le check-in apparaît 30 minutes avant le début. Raté ? Essaie quand même : sur un run virtuel, il marche encore plusieurs heures après le départ. adidas ne précise pas d'heure limite.</p></div></li>
     <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="4.6" r="1.7"/><path d="M4.5 17.6l4.6.9.8-1.6M14.6 21v-4l-3.8-2.9 1-5.6M7.5 12.2V9.3l4.4-1 2.9 2.9 2.9 1"/></svg></span><div><h3>Cours où tu veux</h3><p>Il n'y a pas de lieu de rendez-vous. Détails dans <a href="https://help.runtastic.com/hc/en-us/articles/360013299120-Virtual-AR-Events" target="_blank" rel="noopener">l'aide adidas Running</a>, en anglais.</p></div></li>
   </ol>
 </section>
@@ -210,7 +210,7 @@ const filtre=l=>(Array.isArray(l)?l:[]).slice(0,200).map(r=>{const d=new Date(r?
 if(self!==top)document.documentElement.hidden=true;
 
 function dessine(){
-  // en tête, tous les runs du jour : à valider maintenant, puis en cours, puis ceux dont la validation ouvre plus tard aujourd'hui. S'il n'y en a aucun : la prochaine validation
+  // en tête, tous les runs du jour : validation tout juste ouverte, puis run en cours (la validation y reste ouverte, vérifié dans l'app le 27/12/2026 plus de 4 h après un départ), puis ceux dont la validation ouvre plus tard aujourd'hui. S'il n'y en a aucun : la prochaine validation
   const now=new Date(),actifs=runs.filter(r=>r.e>now),ouverts=actifs.filter(r=>now>=r.v&&now-r.d<60*MIN),encours=actifs.filter(r=>now-r.d>=60*MIN).sort((a,b)=>a.e-b.e||b.d-a.d),futurs=actifs.filter(r=>r.v>now);
   const la=ouverts.length+encours.length>0,suivants=futurs.filter(r=>+r.v===+futurs[0].v),tantot=futurs.filter(r=>!ecart(r.v,now)),avenir=la||tantot.length?tantot:suivants,tete=[...ouverts,...encours,...avenir],autres=futurs.filter(r=>!avenir.includes(r));
   if(maj){const n=ecart(maj,now);$('maj').textContent='Vérifié '+(n===0?'à '+hm(maj):n===-1?'hier':'le '+f(maj,{day:'numeric',month:'short'}));const x=now-maj>36*60*MIN;if(x===$('vieux').hidden){$('vieux').hidden=!x;$('vieux').innerHTML=x?`Dernière vérification le ${f(maj,{day:'numeric',month:'long'})} : il peut manquer des runs récents. <a href="https://www.adidas.fr/adidasrunners/explore" target="_blank" rel="noopener">Voir sur adidas.fr ↗</a>`:''}}
@@ -222,9 +222,9 @@ function dessine(){
     else{
       const n=ecart(p.v,now),j=f(p.v,{weekday:'long'}),dm=f(p.v,{day:'numeric',month:'long'}),long=d=>f(d,{weekday:'long',day:'numeric',month:'long'});
       $('jour').textContent=la?'Maintenant':n===0?(+hm(p.v).slice(0,2)>=18?'Ce soir':"Aujourd'hui"):n===1?'Demain':cap(j);
-      $('date').textContent=no?(no<2?`Validation ouverte depuis ${hm(p.v)}`:ouverts.every(r=>+r.v===+p.v)?`Validations ouvertes depuis ${hm(p.v)}`:`${no} validations ouvertes`):nc?`${nc} run${nc>1?'s':''} en cours`:n<2?`${cap(j)} ${dm}`:dm;
-      $('resume').innerHTML=(no||suivants.length?`<span class="chip vif" id="compte">${no>1?no+' runs à valider':'Valide tout de suite'}</span>`:'<span class="chip">Prochaine vérification vers midi</span>')+(autres.length?`<span class="chip vert">${I.run}${autres.length} autre${autres.length>1?'s':''}</span>`:'');
-      const carte=r=>{const c=encours.includes(r);return `<div class="carte"><h3>${esc(r.titre)}</h3><p>${c?`En cours depuis ${ecart(r.d,now)?court(r.d)+' à ':''}${hm(r.d)}${ecart(r.e,now)?', fin '+court(r.e):''}`:ouverts.includes(r)?'Validation ouverte':'Ouverture de la validation'}${nb>1&&!c?`<br><small>${cap(court(r.d))} · ${hm(r.d)}–${hm(r.e)}</small>`:''}</p><div class="specs">${r.km?`<span class="spec">${km(r)}</span>`:''}<span class="spec gris">Groupe ${esc(r.groupe)}</span>${recent(r)?'<span class="spec neuf">Nouveau</span>':''}</div><div class="act"><a class="go" href="${esc(lien(r))}" target="_blank" rel="noopener" aria-label="Ouvrir ${esc(r.titre)} dans l'app">Ouvrir ↗</a>${c?ronds(r).replace(/^.*?<\/button>/,''):ronds(r)}</div></div>`};
+      $('date').textContent=no?(no<2?`Validation ouverte depuis ${hm(p.v)}`:ouverts.every(r=>+r.v===+p.v)?`Validations ouvertes depuis ${hm(p.v)}`:`${no} validations ouvertes`):nc?(nc>1?`${nc} validations encore ouvertes`:'Validation encore ouverte'):n<2?`${cap(j)} ${dm}`:dm;
+      $('resume').innerHTML=(no||suivants.length?`<span class="chip vif" id="compte">${no+nc>1?no+nc+' runs à valider':'Valide tout de suite'}</span>`:'<span class="chip">Prochaine vérification vers midi</span>')+(autres.length?`<span class="chip vert">${I.run}${autres.length} autre${autres.length>1?'s':''}</span>`:'');
+      const carte=r=>{const c=encours.includes(r);return `<div class="carte"><h3>${esc(r.titre)}</h3><p>${c?`Validation encore ouverte<br><small>En cours depuis ${ecart(r.d,now)?court(r.d)+' à ':''}${hm(r.d)}${ecart(r.e,now)?', fin '+court(r.e):''}</small>`:ouverts.includes(r)?'Validation ouverte':'Ouverture de la validation'}${nb>1&&!c?`<br><small>${cap(court(r.d))} · ${hm(r.d)}–${hm(r.e)}</small>`:''}</p><div class="specs">${r.km?`<span class="spec">${km(r)}</span>`:''}<span class="spec gris">Groupe ${esc(r.groupe)}</span>${recent(r)?'<span class="spec neuf">Nouveau</span>':''}</div><div class="act"><a class="go" href="${esc(lien(r))}" target="_blank" rel="noopener" aria-label="Ouvrir ${esc(r.titre)} dans l'app">Ouvrir ↗</a>${c?ronds(r).replace(/^.*?<\/button>/,''):ronds(r)}</div></div>`};
       const rang=(h,x,k='')=>`<li class="${k}"><div class="h">${h}</div><div class="rail"><i></i></div><div>${x}</div></li>`,pas=x=>`<p class="pas">${x}</p>`;
       const cartes=(l,q,k,avant='')=>[...new Set(l.map(r=>+r[q]))].map(t=>rang(avant+hm(t),l.filter(r=>+r[q]===t).map(carte).join(''),k)).join('');
       // un seul run : ouverture, début et fin sur la frise. Sinon, une carte par run, avec ses heures
@@ -237,7 +237,7 @@ function dessine(){
     $('suite').hidden=!autres.length;
     $('liste').innerHTML=autres.map(r=>{const n=ecart(r.v,now);return `<article class="run${n<2?' chaud':''}"><div><p class="quand"><span class="chip">${n===1?'Demain':n+' jours'}</span>${recent(r)?'<span class="chip neuf">Nouveau</span>':''}Validation ${court(r.v)} à\u00a0${hm(r.v)}</p><h3><a href="${esc(lien(r))}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a></h3><small>${[esc(r.groupe),cap(court(r.d)),`${hm(r.d)}–${hm(r.e)}`,km(r)].filter(Boolean).map(x=>`<span>${x}</span>`).join(' · ')}</small></div>${ronds(r)}</article>`}).join('');
   }
-  if(!ouverts.length&&suivants.length)$('compte').textContent=(suivants.length>1?suivants.length+' validations':encours.length?'Prochaine validation':'Validation')+' dans '+reste(suivants[0].v-now);
+  if(!ouverts.length&&suivants.length)$('compte').textContent=(encours.length?suivants.length>1?'Prochaines validations':'Prochaine validation':suivants.length>1?suivants.length+' validations':'Validation')+' dans '+reste(suivants[0].v-now);
 }
 
 const avis=t=>{const a=$('avis');a.textContent=t;a.classList.add('vu');clearTimeout(avis.t);avis.t=setTimeout(()=>a.classList.remove('vu'),2600)};
