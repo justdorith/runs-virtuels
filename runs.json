@@ -7,6 +7,16 @@
 },
 "runs": [
 {
+"id": "089cc4e7-a139-4dac-b8e3-a1aebcd7483f",
+"groupe": "Buenos Aires",
+"groupeId": "76453e06-ffcb-47cb-a250-e349c1c590ae",
+"titre": "Intermediate🏃🏻♀ - Descanso o Run Suave",
+"debut": "2026-12-28T23:00:00.000Z",
+"fin": "2026-12-29T01:00:00.000Z",
+"km": 8,
+"vu": "2026-12-28T23:46:37Z"
+},
+{
 "id": "59570f63-10fc-498b-ab04-1f14c07349d2",
 "groupe": "Global",
 "groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
