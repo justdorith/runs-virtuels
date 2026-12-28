@@ -1,21 +1,11 @@
 {
-"maj": "2026-12-27T22:51:23Z",
+"maj": "2026-12-28T11:05:12Z",
 "scan": {
 "groupes": 58,
 "lus": 58,
 "nouveaux": 0
 },
 "runs": [
-{
-"id": "5dc76394-6275-473f-9371-3c5ee3fc71db",
-"groupe": "Global",
-"groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
-"titre": "Sunday Long Run",
-"debut": "2026-12-26T23:00:00.000Z",
-"fin": "2026-12-27T22:59:00.000Z",
-"km": 5,
-"vu": null
-},
 {
 "id": "59570f63-10fc-498b-ab04-1f14c07349d2",
 "groupe": "Global",
