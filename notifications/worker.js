@@ -9,7 +9,7 @@ const MIN = 6e4, LOT = 20, PLACES = 5000;
 const SERVICES = /^(fcm\.googleapis\.com|jmt17\.google\.com|updates\.push\.services\.mozilla\.com|([a-z0-9-]+\.)+push\.apple\.com|([a-z0-9-]+\.)+notify\.windows\.com)$/;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 // groupes qui ne publient leurs runs sur adidas.fr qu'au départ : rappel aussi pour leurs soirs habituels, à confirmer dans l'app. jours (0 = dimanche) et h : jour et heure UTC du départ. Même réglage dans index.html
-const HABITUELS = [{ groupe: "Buenos Aires", groupeId: "76453e06-ffcb-47cb-a250-e349c1c590ae", jours: [1, 2, 4, 6], h: 23, duree: 120 }];
+const HABITUELS = [{ groupe: "Buenos Aires", groupeId: "76453e06-ffcb-47cb-a250-e349c1c590ae", jours: [2, 4, 6], h: 23, duree: 120 }];
 // un abonnement tout neuf est parfois refusé (404 ou 410) le temps que Google le reconnaisse : on insiste, en secondes, pendant 40 minutes environ
 const INSISTE = [5, 10, 20, 40, 60, 120, 300, 600, 1200], RELANCE = [60, 180, 540];
 // réglages d'essai, absents en ligne

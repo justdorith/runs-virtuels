@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Si le style ou le script change, recalculer son empreinte sha256 ci-dessous, sinon le navigateur le bloque. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a94uUvXlZDlbcDi2rLC30V5tBW1BhP+r2i7y2IKP44U='; style-src 'sha256-gYESQpu7aj2b5KC5zBjubOcuvF8wxkIyabDOw7cFbBU='; font-src 'self'; img-src 'self'; connect-src 'self' https://runs-virtuels-notifs.justdorith.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fieSnH91iJZZ3J11YebT8jh1SYOQE3p/XHCjdZoGSPE='; style-src 'sha256-gYESQpu7aj2b5KC5zBjubOcuvF8wxkIyabDOw7cFbBU='; font-src 'self'; img-src 'self'; connect-src 'self' https://runs-virtuels-notifs.justdorith.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runs virtuels Adidas Runners (non officiel)</title>
@@ -197,7 +197,7 @@ const court=d=>f(d,{weekday:'short',day:'numeric',month:'short'});
 const ecart=(d,now)=>{const n=x=>{const [j,m,a]=jour(x).split('/');return Date.UTC(a,m-1,j)/864e5};return n(d)-n(now)};
 const lien=r=>'https://www.runtastic.com/groups/'+encodeURIComponent(r.groupeId)+(r.prevu?'':'/events/'+encodeURIComponent(r.id));
 // groupes qui ne publient leurs runs sur adidas.fr qu'au départ : leurs soirs habituels sont annoncés à l'avance, avec le lien permanent du groupe, jusqu'à l'arrivée du vrai run. jours (0 = dimanche) et h : jour et heure UTC du départ
-const HABITUELS=[{groupe:'Buenos Aires',groupeId:'76453e06-ffcb-47cb-a250-e349c1c590ae',jours:[1,2,4,6],h:23,duree:120}];
+const HABITUELS=[{groupe:'Buenos Aires',groupeId:'76453e06-ffcb-47cb-a250-e349c1c590ae',jours:[2,4,6],h:23,duree:120}];
 const prevus=l=>{const t=Date.now(),o=[];for(const g of HABITUELS)for(let i=-1;i<14;i++){const a=new Date(t+i*864e5),d=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate(),g.h)),e=new Date(+d+g.duree*MIN);if(g.jours.includes(d.getUTCDay())&&e>t&&!l.some(r=>r.groupeId===g.groupeId&&Math.abs(r.d-d)<360*MIN))o.push({id:'prevu-'+g.groupeId+'-'+ +d,groupeId:g.groupeId,groupe:g.groupe,titre:'Run de '+g.groupe,km:0,d,e,v:new Date(d-30*MIN),vu:0,prevu:true})}return o};
 const km=r=>r.km?String(r.km).replace('.',',')+' km':'';
 const message=r=>`🏃 Run virtuel Adidas Runners${r.prevu?' '+r.groupe:' : '+r.titre}${r.km?` (${km(r)})`:''}\n📅 ${cap(f(r.d,{weekday:'long'}))} ${f(r.d,{day:'2-digit',month:'2-digit'})}, de ${heure(r.d)} à ${heure(r.e)}\n✅ Validation dans l'app dès ${heure(r.v)}${jour(r.v)===jour(r.d)?'':' la veille'}\n👉 ${lien(r)}${r.prevu?'\nOuvre le groupe, puis choisis le run du jour dans « À venir ».':''}`;
