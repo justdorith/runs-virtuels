@@ -8,6 +8,8 @@ const MIN = 6e4, LOT = 20, PLACES = 5000;
 // seuls services de notification acceptés : Google, Mozilla, Apple, Microsoft
 const SERVICES = /^(fcm\.googleapis\.com|jmt17\.google\.com|updates\.push\.services\.mozilla\.com|([a-z0-9-]+\.)+push\.apple\.com|([a-z0-9-]+\.)+notify\.windows\.com)$/;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+// groupes qui ne publient leurs runs sur adidas.fr qu'au départ : rappel aussi pour leurs soirs habituels, à confirmer dans l'app. jours (0 = dimanche) et h : jour et heure UTC du départ. Même réglage dans index.html
+const HABITUELS = [{ groupe: "Buenos Aires", groupeId: "76453e06-ffcb-47cb-a250-e349c1c590ae", jours: [1, 2, 4, 6], h: 23, duree: 120 }];
 // un abonnement tout neuf est parfois refusé (404 ou 410) le temps que Google le reconnaisse : on insiste, en secondes, pendant 40 minutes environ
 const INSISTE = [5, 10, 20, 40, 60, 120, 300, 600, 1200], RELANCE = [60, 180, 540];
 // réglages d'essai, absents en ligne
@@ -22,13 +24,14 @@ const heure = t => {
 const maj = s => s[0].toUpperCase() + s.slice(1);
 const long = t => f(t, { weekday: "long", day: "numeric", month: "long" });
 const court = t => f(t, { weekday: "short", day: "numeric", month: "short" });
-const nom = r => r.titre + (r.km ? ` (${String(r.km).replace(".", ",")} km)` : "");
+const nom = r => r.titre + (r.km ? ` (${String(r.km).replace(".", ",")} km)` : "") + (r.prevu ? " (à confirmer)" : "");
 const ouverture = r => r.d - 30 * MIN;
 const liste = (l, texte) => l.slice(0, 4).map(texte).join("\n") + (l.length > 4 ? `\net ${l.length - 4} autre${l.length > 5 ? "s" : ""}` : "");
 
 function rappel(l, t) {
   if (l.length > 1) return ["avant", `${l.length} validations ouvertes`, liste(l, r => `${nom(r)}, début à ${heure(r.d)}`)];
   const [r] = l;
+  if (r.prevu) return ["avant", nom(r), `Soir habituel de ce groupe. Si le run est dans l'app, la validation est ouverte. Début à ${heure(r.d)}.`];
   return ["avant", `Validation ouverte : ${nom(r)}`, `Valide dans l'app adidas Running. Le run ${t < r.d ? "commence" : "a commencé"} à ${heure(r.d)}.`];
 }
 function annonce(l) {
@@ -47,10 +50,22 @@ const message = ([tag, title, body]) => JSON.stringify({ web_push: 8030, notific
 function runs(l, t) {
   const net = (s, n) => [...String(s ?? "").replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2066-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim()].slice(0, n).join("");
   return (Array.isArray(l) ? l : []).slice(0, 200)
-    .map(r => ({ id: String(r?.id), titre: net(r?.titre, 80), km: r?.km > 0 && r.km < 1000 ? Number(r.km) : 0, d: Date.parse(r?.debut), e: Date.parse(r?.fin) }))
+    .map(r => ({ id: String(r?.id), g: String(r?.groupeId), titre: net(r?.titre, 80), km: r?.km > 0 && r.km < 1000 ? Number(r.km) : 0, d: Date.parse(r?.debut), e: Date.parse(r?.fin) }))
     .filter(r => UUID.test(r.id) && r.titre && r.e > r.d && r.e > t)
     .sort((a, b) => a.d - b.d || a.e - b.e);
 }
+
+// soirs habituels, de la veille à 7 jours, sauf si un vrai run du groupe est déjà dans la liste autour de la même heure
+function prevus(l, t) {
+  const o = [];
+  for (const g of HABITUELS) for (let i = -1; i < 8; i++) {
+    const a = new Date(t + i * 1440 * MIN), d = Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate(), g.h), e = d + g.duree * MIN;
+    if (g.jours.includes(new Date(d).getUTCDay()) && e > t && !l.some(r => r.g === g.groupeId && Math.abs(r.d - d) < 360 * MIN))
+      o.push({ id: "prevu-" + g.groupeId, g: g.groupeId, titre: "Run de " + g.groupe, km: 0, d, e, prevu: true });
+  }
+  return o;
+}
+const agenda = (l, t) => [...l, ...prevus(l, t)].sort((a, b) => a.d - b.d || a.e - b.e);
 
 // ---------- chiffrement et signature (RFC 8291 et 8292) ----------
 const te = new TextEncoder();
@@ -128,7 +143,8 @@ export class Agence extends DurableObject {
       this.mets("amorce", t);
     }
     // l'aide adidas place la fin de la validation 30 minutes après le début : au-delà, plus rien à envoyer
-    const ouverts = l.filter(r => t >= ouverture(r) && t < r.d + 30 * MIN && !this.fait(`avant:${r.id}:${r.d}`));
+    // soir habituel déjà annoncé : le vrai run, qui arrive dans la liste au départ, ne sonne pas une deuxième fois
+    const ouverts = agenda(l, t).filter(r => t >= ouverture(r) && t < r.d + 30 * MIN && !this.fait(`avant:${r.id}:${r.d}`) && !this.fait(`avant:prevu-${r.g}:${r.d}`));
     if (ouverts.length) {
       this.diffuse(rappel(ouverts, t), "avant=1", Math.max(...ouverts.map(r => r.d)) + 30 * MIN, t);
       for (const r of ouverts) this.note(`avant:${r.id}:${r.d}`, t);
@@ -218,7 +234,7 @@ export class Agence extends DurableObject {
     if (ancien) this.retire(d.ancien);
     this.sql.exec("INSERT OR REPLACE INTO abonnes VALUES(?,?,?,?,?)", d.endpoint, d.p256dh, d.auth, avant ? 1 : 0, nouveaux ? 1 : 0);
     if (!connu && !ancien) {
-      const t = Date.now(), suivant = (this.lis("runs") ?? []).find(r => ouverture(r) > t);
+      const t = Date.now(), suivant = agenda(this.lis("runs") ?? [], t).find(r => ouverture(r) > t);
       this.sql.exec("INSERT INTO file(endpoint,message,limite,bienvenue) VALUES(?,?,?,1)", d.endpoint, message(accueil(avant, nouveaux, suivant)), t + 60 * MIN);
       await this.ctx.storage.setAlarm(t + 50);
     }
@@ -229,7 +245,7 @@ export class Agence extends DurableObject {
   cle() { return this.publique; }
   // chiffres seulement : aucune adresse d'abonné
   etat() {
-    const t = Date.now(), d = x => (x ? f(x, { dateStyle: "short", timeStyle: "short" }) : null), l = this.lis("runs") ?? [], s = l.find(r => ouverture(r) > t), e = this.lis("erreur"), b = this.lis("bilan");
+    const t = Date.now(), d = x => (x ? f(x, { dateStyle: "short", timeStyle: "short" }) : null), l = this.lis("runs") ?? [], s = agenda(l, t).find(r => ouverture(r) > t), e = this.lis("erreur"), b = this.lis("bilan");
     return {
       abonnes: this.compte(), avant: this.compte("avant=1"), nouveaux: this.compte("nouveaux=1"),
       runs: l.length, liste_relue: d(this.lis("lu")), prochain_rappel: s ? `${d(ouverture(s))} ${nom(s)}` : null, en_attente: this.sql.exec("SELECT COUNT(*) AS n FROM file").one().n,
