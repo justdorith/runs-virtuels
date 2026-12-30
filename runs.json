@@ -1,32 +1,11 @@
 {
-"maj": "2026-12-29T11:03:46Z",
+"maj": "2026-12-30T11:04:58Z",
 "scan": {
 "groupes": 58,
 "lus": 58,
 "nouveaux": 0
 },
 "runs": [
-{
-"id": "59570f63-10fc-498b-ab04-1f14c07349d2",
-"groupe": "Global",
-"groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
-"titre": "Rhythm Repeats",
-"debut": "2026-12-28T23:00:00.000Z",
-"fin": "2026-12-29T22:59:00.000Z",
-"km": 5,
-"vu": null
-},
-{
-"id": "55f29476-c24f-4fcb-a8f3-2daea04b2d95",
-"groupe": "Buenos Aires",
-"groupeId": "76453e06-ffcb-47cb-a250-e349c1c590ae",
-"titre": "Advanced🏃🏼 - Series Cortas",
-"debut": "2026-12-29T23:00:00.000Z",
-"fin": "2026-12-30T01:00:00.000Z",
-"km": 6,
-"vu": "2026-12-28T23:57:29Z",
-"app": true
-},
 {
 "id": "08c9a1c9-3c5f-4934-87df-16f8ca635280",
 "groupe": "Global",
