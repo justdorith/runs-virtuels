@@ -1,32 +1,11 @@
 {
-"maj": "2026-12-31T11:05:15Z",
+"maj": "2027-01-01T11:05:47Z",
 "scan": {
 "groupes": 58,
 "lus": 58,
 "nouveaux": 0
 },
 "runs": [
-{
-"id": "08c9a1c9-3c5f-4934-87df-16f8ca635280",
-"groupe": "Global",
-"groupeId": "fd9d6ae4-ba4e-44c0-aa4f-fc5e93915737",
-"titre": "City Flow Tempo",
-"debut": "2026-12-30T23:00:00.000Z",
-"fin": "2026-12-31T22:59:00.000Z",
-"km": 5,
-"vu": null
-},
-{
-"id": "542ca8f2-ec23-4e70-8a2b-e110b288f6b8",
-"groupe": "Buenos Aires",
-"groupeId": "76453e06-ffcb-47cb-a250-e349c1c590ae",
-"titre": "Intermediate🏃🏻‍♀️ - Run",
-"debut": "2026-12-31T23:00:00.000Z",
-"fin": "2027-01-01T01:00:00.000Z",
-"km": 10,
-"vu": "2026-12-28T23:57:29Z",
-"app": true
-},
 {
 "id": "57b3a6a2-699c-4d3a-9150-4a024e33692e",
 "groupe": "Buenos Aires",
